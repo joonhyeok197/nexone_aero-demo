@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에어볼 디자인 시안</title>
+<style>
+ :root{--ink:#eef2ff;--mute:#aab4d6;--y:#f5b800;--panel:rgba(8,12,32,.72)}
+ *{box-sizing:border-box}
+ html,body{margin:0;height:100%;background:#05070f;color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;overflow:hidden}
+ #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+ header{position:fixed;left:0;right:0;top:0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:linear-gradient(var(--panel),transparent);pointer-events:none}
+ header h1{margin:0;font-size:16px;font-weight:900;letter-spacing:.02em}
+ #tabs{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+ button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;cursor:pointer}
+ button[aria-pressed=true]{background:var(--y);color:#241a00;border-color:var(--y)}
+ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+ .info{position:fixed;left:16px;bottom:16px;max-width:min(380px,calc(100% - 32px));background:var(--panel);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+ .info b{display:block;font-size:16px;font-weight:900}
+ .info p{margin:4px 0 8px;font-size:12.5px;line-height:1.55;color:var(--mute)}
+ #picks{display:flex;gap:5px;min-height:30px;flex-wrap:wrap}
+ #picks span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 2px #0008;background:radial-gradient(circle at 34% 28%,#fff9 0,var(--c) 42%,var(--c) 62%,#0006 100%)}
+ .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+ .stats{margin-top:8px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+ @media (max-width:600px){.info{left:8px;right:8px;bottom:8px;max-width:none}.info p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="에어볼 3D 시안"></canvas>
+<header><h1>에어볼 디자인 시안</h1><div id="tabs" role="group" aria-label="시안 선택"></div></header>
+<section class="info" aria-live="polite">
+ <b id="name"></b>
+ <p id="desc"></p>
+ <div id="picks" aria-label="뽑힌 번호"></div>
+ <div class="row"><button id="again">다시 뽑기</button><button id="sway" aria-pressed="true">자동 회전</button><button id="low" aria-pressed="false">저사양</button></div>
+ <div id="stats" class="stats"></div>
+</section>
+<script src="airball.js"></script>
+</body>
+</html>
