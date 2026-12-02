@@ -150,7 +150,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <li><b>32인치 세로 모니터 (비터치)</b> — 1080×1920. 앱이 9:16으로 화면을 꽉 채웁니다.</li>
    <li><b>추첨 버튼 1개 <span class="tag">v1.2 변경</span></b> — 램프 내장 아케이드 버튼. 게임 수는 넣은 금액으로 정해지고, 버튼은 추첨 시작·빠르게 보기만 합니다. (그림은 ◀ ▶가 있던 이전 배치)</li>
    <li><b>지폐 투입구 <span class="tag g">INPUT</span></b> — 펄스 출력 지폐기. 투입은 <b>상시 열어 두고</b> 들어온 돈은 크레딧으로 쌓습니다.</li>
-   <li><b>카드 단말 자리 <span class="tag g">INPUT 확장</span></b> — 나중에 카드 결제를 붙일 자리. 앱은 이미 "투입 금액" 이벤트 하나로 받도록 되어 있어 단말만 연결하면 됩니다.</li>
+   <li><b>카드 단말 자리 <span class="tag g">INPUT 확장</span></b> — 지폐기 모델은 미정이고 카드 단말기가 들어갈 수도 있습니다. 앱은 결제 장비와 상관없이 "투입 금액" 이벤트 하나로 받도록 되어 있어 장비만 연결하면 됩니다.</li>
    <li><b>영수증 출구 <span class="tag r">OUTPUT</span></b> — 80mm 감열 프린터(오토커터). 추첨이 끝난 뒤 마지막 단계에서만 동작합니다.</li>
    <li><b>스피커 · 통풍구</b> — 녹음한 기계 소리·안내 음성 출력, 보드 냉각.</li>
    <li><b>관리자 문 (잠금)</b> — 안쪽에 <b>보조 PCB와 설정 버튼 4개</b>, USB 키보드·마우스 보관. 설정 버튼만으로도 관리자 화면을 조작할 수 있게 합니다.</li>
@@ -214,7 +214,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
 <section class="band alt" id="flow"><div class="in">
  <h2>손님 화면 흐름</h2>
  <div class="flow">
-  <span class="st">대기<small>지폐를 넣어주세요</small></span><span class="fa">→</span>
+  <span class="st">대기<small>지폐를 넣어주세요 · 일정 시간 지나면 플레이 방법 영상</small></span><span class="fa">→</span>
   <span class="st y">추첨 버튼<small>넣은 금액만큼 게임 (최대 5)</small></span><span class="fa">→</span>
   <span class="st">3D 추첨<small>게임당 10~60초</small></span><span class="fa">→</span>
   <span class="st">영수증 출력<small>받아가세요</small></span><span class="fa">→</span>
@@ -350,7 +350,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <div class="navbtn"><button data-g="g2" data-d="-1" aria-label="이전">‹</button><button data-g="g2" data-d="1" aria-label="다음">›</button></div>
  <div class="grid3" style="margin-top:14px">
   <div class="box"><h4>운영</h4><ul class="tight"><li>서비스 1게임 지급, 크레딧 0으로</li><li>미출력 영수증 재출력, 오류 해제</li><li>정산(금고 회수 시점 기록), CSV 내보내기</li></ul></div>
-  <div class="box"><h4>설정</h4><ul class="tight"><li>가격·최대 게임·투입 한도</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li>문구, 화면 회전, 3D 해상도, 저사양 모드</li></ul></div>
+  <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개로 메뉴 이동·값 변경 (예정)</li><li>가격·최대 게임·투입 한도</li><li>대기 화면 → 플레이 방법 영상 전환 시간 (예정)</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li>문구, 화면 회전, 3D 해상도, 저사양 모드</li></ul></div>
   <div class="box"><h4>시스템</h4><ul class="tight"><li>PIN 변경, 설정 백업/가져오기</li><li>로그(결제·추첨·출력·하드웨어)</li><li>정전 중단 건 자동 크레딧 복구</li></ul></div>
  </div>
 </div></section>
@@ -537,7 +537,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
     <li>손님 조작을 추첨 버튼 1개 흐름으로, 지폐 상시 투입, 설정 버튼 4개로 관리자 조작</li>
     <li>프린터 모델 확정 → USB 또는 시리얼(RS-232) 연결 맞추기 → 실제 출력 확인</li>
     <li>결제·버튼 신호 형식 받기(보조 PCB 측) → 화면 프로그램 맞추기 → 하드웨어 점검 화면에서 확인</li>
-    <li>그래픽 소스 받아 FHD 기준으로 적용</li>
+    <li>그래픽 소스 받아 FHD 기준으로 적용, 대기 화면 → 플레이 방법 영상(MP4) 추가</li>
     <li>미니게임 모드(경품 추첨기·숫자 뽑기) 추가, 관리자에서 선택</li>
     <li>캐비닛 조립, 영수증 문구·상호 입력, PIN 변경, 설치 전 법·표현 확인</li>
    </ol>
@@ -546,7 +546,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
     <li><b>보드</b> — 모델명(원본/호환), 안드로이드·WebView 버전, APK 설치 가능 여부</li>
     <li><b>프린터</b> — 모델명, 용지 폭, 연결(USB/RS-232)과 통신 속도, 명령어 체계(ESC/POS 호환), 용지 상태 신호</li>
     <li><b>지폐기</b> — 모델명, 출력 방식(펄스/시리얼), 받는 권종</li>
-    <li><b>화면</b> — 모니터 크기, 가로/세로 설치</li>
+    <li><b>화면</b> — 모니터 크기, 가로/세로 설치, 플레이 방법 영상 내용·길이</li>
     <li><b>그래픽 소스</b> — 파일 형식, 해상도, 상업 사용 가능 여부</li>
     <li><b>미니게임</b> — 번호 범위·개수 예시, 영수증 문구, 모드별 가격</li>
    </ul>
