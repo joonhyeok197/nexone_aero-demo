@@ -122,7 +122,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
     <div class="kpi"><b>24 / 24</b><span>전체 흐름 자동 테스트 통과</span></div>
    </div>
   </div>
-  <figure><img src="img/cabinet_hero.png" alt="노란 캐비닛 전면 목업. 세로 32인치 화면에 3D 추첨기가 돌아가고 아래에 물리 버튼 3개, 지폐 투입구, 영수증 출구가 있다"></figure>
+  <figure><img src="img/cabinet_hero.png" alt="노란 캐비닛 전면 목업. 세로 32인치 화면에 3D 추첨기가 돌아가고 아래에 추첨 버튼 1개, 지폐 투입구, 카드 단말 자리, 영수증 출구가 있다"></figure>
  </div>
 </header>
 
@@ -144,11 +144,11 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <h2>기계 구성</h2>
  <p class="lead">참고 이미지의 노란 캐비닛 구조를 그대로 따르고, 화면은 이번에 만든 실제 앱 화면을 합성했습니다. 모니터는 터치 없이 쓰고, 손님 조작은 <b>추첨 버튼 하나</b>로 합니다.</p>
  <div class="cab">
-  <img src="img/cabinet.jpg" alt="번호 1~9가 표시된 캐비닛 전면 배치도 (버튼 3개였던 이전 배치)">
+  <img src="img/cabinet.jpg" alt="번호 1~9가 표시된 캐비닛 전면 배치도 (추첨 버튼 1개, 안쪽 설정 버튼 4개)">
   <ol class="legend">
    <li><b>상단 간판</b> — 브랜드 LED 간판. 앱과 무관한 상시 조명.</li>
    <li><b>32인치 세로 모니터 (비터치)</b> — 1080×1920. 앱이 9:16으로 화면을 꽉 채웁니다.</li>
-   <li><b>추첨 버튼 1개 <span class="tag">v1.2 변경</span></b> — 램프 내장 아케이드 버튼. 게임 수는 넣은 금액으로 정해지고, 버튼은 추첨 시작·빠르게 보기만 합니다. (그림은 ◀ ▶가 있던 이전 배치)</li>
+   <li><b>추첨 버튼 1개 <span class="tag">v1.2 변경</span></b> — 램프 내장 아케이드 버튼. 게임 수는 넣은 금액으로 정해지고, 버튼은 추첨 시작·빠르게 보기만 합니다.</li>
    <li><b>지폐 투입구 <span class="tag g">INPUT</span></b> — 펄스 출력 지폐기. 투입은 <b>상시 열어 두고</b> 들어온 돈은 크레딧으로 쌓습니다.</li>
    <li><b>카드 단말 자리 <span class="tag g">INPUT 확장</span></b> — 지폐기 모델은 미정이고 카드 단말기가 들어갈 수도 있습니다. 앱은 결제 장비와 상관없이 "투입 금액" 이벤트 하나로 받도록 되어 있어 장비만 연결하면 됩니다.</li>
    <li><b>영수증 출구 <span class="tag r">OUTPUT</span></b> — 80mm 감열 프린터(오토커터). 추첨이 끝난 뒤 마지막 단계에서만 동작합니다.</li>
@@ -188,10 +188,10 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <thead><tr><th>방향</th><th>내용</th><th>예시</th></tr></thead>
   <tbody>
    <tr><td>보드 → 앱</td><td>투입 금액 확정</td><td><code>C,1000</code></td></tr>
-   <tr><td>보드 → 앱</td><td>버튼 눌림/뗌 (S = 추첨, K1~K4 = 설정 버튼) <span class="tag">예정</span></td><td><code>B,S,1</code> / <code>B,K2,0</code></td></tr>
+   <tr><td>보드 → 앱</td><td>버튼 눌림/뗌 (S = 추첨, 1~4 = 설정 버튼 ▲ ▼ 확인 취소)</td><td><code>B,S,1</code> / <code>B,2,0</code></td></tr>
    <tr><td>보드 → 앱</td><td>생존 신호 (1초마다, 6초 끊기면 "점검 중")</td><td><code>H</code></td></tr>
    <tr><td>앱 → 보드</td><td>(선택) 지폐기 허용/차단 — <b>기본은 상시 허용</b>, 차단은 관리자 설정으로만</td><td><code>A,1</code> / <code>A,0</code></td></tr>
-   <tr><td>앱 → 보드</td><td>버튼 램프 끔/켬/깜빡임</td><td><code>L,S,2</code></td></tr>
+   <tr><td>앱 → 보드</td><td>추첨 버튼 램프 끔/켬/깜빡임</td><td><code>L,S,2</code></td></tr>
   </tbody></table></div>
 </div></section>
 
@@ -202,7 +202,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <thead><tr><th>구간</th><th>방식</th><th>형식 · 설정</th><th>상태</th></tr></thead>
   <tbody>
    <tr><td><b>지폐기 → 보조 PCB</b></td><td>펄스 (투입 상시 허용)</td><td>펄스 1개 = 1,000원(설정), 20ms 미만은 노이즈로 무시, 300ms 간격이면 한 장으로 확정. 투입 차단(INHIBIT)은 선택 기능</td><td><span class="tag g">시제품 구현</span></td></tr>
-   <tr><td><b>버튼 → 보조 PCB</b></td><td>접점 입력</td><td>추첨 버튼 1개 + 안쪽 설정 버튼 4개</td><td><span class="tag">예정</span></td></tr>
+   <tr><td><b>버튼 → 보조 PCB</b></td><td>접점 입력</td><td>추첨 버튼 1개 + 안쪽 설정 버튼 4개</td><td><span class="tag g">앱 구현</span> (PCB 측 대기)</td></tr>
    <tr><td><b>보조 PCB ↔ C4</b></td><td>USB 시리얼 115200bps 8N1</td><td>줄 단위 텍스트 (위 “보조 PCB 통신 규칙” 표)</td><td><span class="tag g">시제품 구현</span></td></tr>
    <tr><td><b>C4 → 프린터 (USB)</b></td><td>USB 직결</td><td>ESC/POS 래스터 <code>GS v 0</code> — 영수증 전체를 576도트(80mm, 203dpi) 흑백 이미지로 출력, 상태 확인 <code>DLE EOT 4</code></td><td><span class="tag g">구현</span></td></tr>
    <tr><td><b>C4 → 프린터 (시리얼)</b></td><td>RS-232 (USB-시리얼 변환기 또는 보드 UART)</td><td>같은 점 단위 데이터를 시리얼로 전송. 관리자에서 연결 방식·통신 속도 선택</td><td><span class="tag">예정</span></td></tr>
@@ -226,25 +226,26 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  </div>
  <div class="shots" id="g1">
   <figure><img src="img/s01_attract.jpg" alt="대기 화면" loading="lazy"><figcaption><b>대기</b> · 공이 가끔 바람에 들썩임</figcaption></figure>
-  <figure><img src="img/s02_credit.jpg" alt="게임 선택 화면" loading="lazy"><figcaption><b>게임 선택</b> · 3,000원 투입, 3게임</figcaption></figure>
+  <figure><img src="img/s02_credit.jpg" alt="투입 후 추첨 대기 화면" loading="lazy"><figcaption><b>투입 후</b> · 3,000원 = 3게임 자동, 추첨 버튼 1개</figcaption></figure>
   <figure><img src="img/s03_drawing.jpg" alt="추첨 중 화면" loading="lazy"><figcaption><b>추첨 중</b> · 뽑힌 공 확대 뷰, 남은 시간</figcaption></figure>
   <figure><img src="img/s04_game2.jpg" alt="두 번째 게임 추첨" loading="lazy"><figcaption><b>2게임째</b> · A게임 결과는 정렬되어 표시</figcaption></figure>
   <figure><img src="img/s05_done.jpg" alt="추첨 완료" loading="lazy"><figcaption><b>완료 · 출력 중</b></figcaption></figure>
   <figure><img src="img/s07_oos.jpg" alt="서비스 중지" loading="lazy"><figcaption><b>용지 보충 중</b> · 자동 서비스 중지</figcaption></figure>
   <figure><img src="img/s08_error.jpg" alt="출력 오류" loading="lazy"><figcaption><b>출력 실패</b> · 번호는 기록됨</figcaption></figure>
+  <figure><img src="img/s06_howto.jpg" alt="플레이 방법 안내 화면" loading="lazy"><figcaption><b>플레이 방법</b> · 대기 60초 뒤 (MP4 영상이 있으면 영상)</figcaption></figure>
  </div>
  <div class="navbtn"><button data-g="g1" data-d="-1" aria-label="이전">‹</button><button data-g="g1" data-d="1" aria-label="다음">›</button></div>
  <p class="small">모든 화면은 이번에 만든 프로그램을 실제로 실행해 찍은 캡처입니다 (소프트웨어 렌더링이라 실기보다 공 표면이 단순하게 보일 수 있음).</p>
 </div></section>
 
 <section class="band" id="controls"><div class="in">
- <h2>버튼과 조작 <span class="tag">v1.2 변경 · 예정</span></h2>
+ <h2>버튼과 조작 <span class="tag">v1.2 변경</span></h2>
  <p class="lead">손님 앞에는 <b>추첨 버튼 하나</b>만 둡니다. 게임 수는 넣은 금액으로 정해집니다 (1,000원 = 1게임, 최대 5게임). 기계 안쪽 보조 PCB에 <b>설정 버튼 4개</b>를 달아 키보드 없이도 관리자 화면을 다룹니다.</p>
  <div class="scroll"><table class="stack">
   <thead><tr><th>입력</th><th>대기</th><th>투입 후</th><th>추첨 중</th><th>PC 키보드</th></tr></thead>
   <tbody>
    <tr><td><b>● 추첨</b></td><td>안내 음성</td><td>넣은 금액만큼 추첨 시작 (램프 깜빡임)</td><td>빠르게 보기</td><td><code>Space</code> / <code>Enter</code></td></tr>
-   <tr><td><b>설정 버튼 4개 (안쪽)</b></td><td colspan="3">관리자 진입(PIN) · 메뉴 이동 · 값 바꾸기 · 확인 — 배정(예: 메뉴 / ▲ / ▼ / 확인)은 보조 PCB 사양과 함께 확정</td><td><code>F9</code> · 방향키 · <code>Enter</code></td></tr>
+   <tr><td><b>설정 버튼 4개 (안쪽)</b></td><td colspan="3"><b>▲ ▼</b> 항목 이동(값 수정 중엔 값 올림·내림) · <b>확인</b> 관리자 진입·선택·값 수정 시작/끝 · <b>취소</b> 수정 취소·관리자 닫기 — PIN도 설정 버튼만으로 입력. 신호는 <code>B,1</code>~<code>B,4</code> (보조 PCB 사양에 맞춰 조정)</td><td><code>PgUp</code> <code>PgDn</code> <code>Ins</code> <code>Del</code> · <code>F9</code></td></tr>
    <tr><td><b>터치/마우스</b></td><td colspan="3">화면 아래 버튼 그림을 눌러도 동작 · 왼쪽 위 모서리 3초 누르기 = 관리자</td><td>클릭</td></tr>
   </tbody></table></div>
  <p class="small" style="margin-top:10px">관리자 화면은 키보드·마우스·터치 모두 됩니다. 손님 화면에선 키보드로 돈을 넣을 수 없게 막아 두었습니다 (PC 시뮬레이터에서만 <code>1</code>/<code>2</code>/<code>3</code> 키로 가상 투입).</p>
@@ -337,12 +338,12 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <p class="lead">기계 문을 열고 설정 버튼을 누르거나 키보드 F9 → PIN(초기 0000). 설정 버튼 4개·키보드·마우스·터치 모두 됩니다. 지폐는 상시 받으므로, 관리자 화면이 열려 있는 동안 들어온 돈도 크레딧으로 쌓입니다.</p>
  <div class="shots wide" id="g2">
   <figure><img src="img/a2_dash.jpg" alt="대시보드" loading="lazy"><figcaption><b>대시보드</b> · 크레딧, 오늘 매출, 프린터·지폐기·IO 상태, FPS</figcaption></figure>
-  <figure><img src="img/a4_game.jpg" alt="게임 설정" loading="lazy"><figcaption><b>게임 설정</b> · 가격, 추첨 시간 10~60초, 공기 세기</figcaption></figure>
+  <figure><img src="img/a4_game.jpg" alt="게임 설정" loading="lazy"><figcaption><b>게임 설정</b> · 가격, 최대 게임 수, 결제 상시 허용, 추첨 시간 10~60초</figcaption></figure>
   <figure><img src="img/a5_stats.jpg" alt="번호 통계" loading="lazy"><figcaption><b>번호 통계·가산점</b></figcaption></figure>
   <figure><img src="img/a6_backtest.jpg" alt="백테스트" loading="lazy"><figcaption><b>백테스트 결과</b></figcaption></figure>
   <figure><img src="img/a7_sound.jpg" alt="사운드" loading="lazy"><figcaption><b>사운드</b> · 슬롯별 파일 교체·볼륨·미리듣기</figcaption></figure>
   <figure><img src="img/a8_receipt.jpg" alt="영수증 설정" loading="lazy"><figcaption><b>영수증</b> · 문구, 미리보기, 테스트 출력</figcaption></figure>
-  <figure><img src="img/a9_hw.jpg" alt="하드웨어 점검" loading="lazy"><figcaption><b>하드웨어 점검</b> · 버튼 입력, 램프, 지폐기, 프린터</figcaption></figure>
+  <figure><img src="img/a9_hw.jpg" alt="하드웨어 점검" loading="lazy"><figcaption><b>하드웨어 점검</b> · 추첨·설정 버튼 4개 입력, 램프, 결제, 프린터</figcaption></figure>
   <figure><img src="img/a10_sales.jpg" alt="매출 정산" loading="lazy"><figcaption><b>매출·정산</b> · 일별 매출, 정산, CSV</figcaption></figure>
   <figure><img src="img/a3_draws.jpg" alt="추첨 기록" loading="lazy"><figcaption><b>추첨 기록</b> · 일련번호별 번호, 재출력</figcaption></figure>
   <figure><img src="img/a1_pin.jpg" alt="PIN 입력" loading="lazy"><figcaption><b>PIN 입력</b></figcaption></figure>
@@ -350,7 +351,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <div class="navbtn"><button data-g="g2" data-d="-1" aria-label="이전">‹</button><button data-g="g2" data-d="1" aria-label="다음">›</button></div>
  <div class="grid3" style="margin-top:14px">
   <div class="box"><h4>운영</h4><ul class="tight"><li>서비스 1게임 지급, 크레딧 0으로</li><li>미출력 영수증 재출력, 오류 해제</li><li>정산(금고 회수 시점 기록), CSV 내보내기</li></ul></div>
-  <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개로 메뉴 이동·값 변경 (예정)</li><li>가격·최대 게임·투입 한도</li><li>대기 화면 → 플레이 방법 영상 전환 시간 (예정)</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li>문구, 화면 회전, 3D 해상도, 저사양 모드</li></ul></div>
+  <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개(▲ ▼ 확인 취소)로 메뉴 이동·값 변경</li><li>가격·최대 게임 수·결제 상시 허용(기본)/차단</li><li>대기 화면 → 플레이 방법 전환 시간·영상 파일</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li>문구, 화면 회전, 3D 해상도(기본 75%)·목표 FPS 60, 저사양 모드</li></ul></div>
   <div class="box"><h4>시스템</h4><ul class="tight"><li>PIN 변경, 설정 백업/가져오기</li><li>로그(결제·추첨·출력·하드웨어)</li><li>정전 중단 건 자동 크레딧 복구</li></ul></div>
  </div>
 </div></section>
@@ -400,7 +401,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><code>ball_out.mp3</code> · <code>ball_tube.mp3</code> · <code>ball_roll.mp3</code> · <code>ball_land.mp3</code></td><td>공이 뽑힘 → 튜브 통과 → 레일 굴러감 → 자리 도착</td><td>한 번</td></tr>
    <tr><td><code>bgm_attract.mp3</code> · <code>bgm_draw.mp3</code></td><td>대기 / 추첨 중 배경음악</td><td>반복</td></tr>
    <tr><td><code>coin</code> · <code>button</code> · <code>deny</code> · <code>start</code> · <code>game_done</code> · <code>all_done</code> · <code>print</code> · <code>error</code></td><td>지폐 인식, 버튼, 추첨 시작, 완료, 출력, 오류</td><td>한 번</td></tr>
-   <tr><td><code>voice_insert</code> · <code>voice_credit</code> · <code>voice_start</code> · <code>voice_take</code> · <code>voice_paper</code></td><td>안내 음성 (지폐 투입, 게임 선택, 추첨 시작, 영수증 수령, 용지 부족)</td><td>음성</td></tr>
+   <tr><td><code>voice_insert</code> · <code>voice_credit</code> · <code>voice_start</code> · <code>voice_take</code> · <code>voice_paper</code></td><td>안내 음성 (지폐 투입, 추첨 버튼 안내, 추첨 시작, 영수증 수령, 용지 부족)</td><td>음성</td></tr>
   </tbody></table></div>
  <p class="small" style="margin-top:10px">반복 소리는 5~20초 길이로 앞뒤가 이어지게 자르고, 음량은 대략 비슷하게 맞추면 좋습니다. 슬롯별 볼륨은 관리자에서 조절합니다.</p>
 </div></section>
@@ -426,10 +427,11 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <thead><tr><th>핀</th><th>연결</th><th>방향</th></tr></thead>
   <tbody>
    <tr><td>D2</td><td>지폐기 펄스 출력 (PC817 경유)</td><td>입력</td></tr>
-   <tr><td>D3</td><td>지폐기 INHIBIT (차단)</td><td>출력</td></tr>
-   <tr><td>D4 · D5 · D6</td><td>◀ · 추첨 · ▶ 버튼 (반대쪽 GND)</td><td>입력</td></tr>
+   <tr><td>D3</td><td>지폐기 INHIBIT (선택 — 기본은 상시 허용)</td><td>출력</td></tr>
+   <tr><td>D5</td><td>추첨 버튼 (반대쪽 GND)</td><td>입력</td></tr>
    <tr><td>D7</td><td>서비스 버튼 (안쪽)</td><td>입력</td></tr>
-   <tr><td>D8 · D9 · D10</td><td>◀ · 추첨 · ▶ 버튼 램프 (드라이버 경유)</td><td>출력</td></tr>
+   <tr><td>D9</td><td>추첨 버튼 램프 (드라이버 경유)</td><td>출력</td></tr>
+   <tr><td colspan="3" class="small">실제 기계는 보조 PCB(설정 버튼 4개 포함)로 대체 — 이 표는 PC 시험용 시제품 기준</td></tr>
    <tr><td>USB</td><td>ODROID-C4 USB 포트</td><td>통신·전원</td></tr>
   </tbody></table></div>
 </div></section>
@@ -497,21 +499,23 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <div class="scroll"><table>
    <thead><tr><th>항목</th><th>결과</th></tr></thead>
    <tbody>
-    <tr><td>대기 → 투입 → 게임 선택 → 3게임 추첨 → 출력</td><td class="ok">통과</td></tr>
+    <tr><td>대기 → 투입(3,000원 = 3게임 자동) → 추첨 버튼 1개 → 3게임 추첨 → 출력</td><td class="ok">통과</td></tr>
     <tr><td>게임마다 1~45 서로 다른 6개, 오름차순 정렬</td><td class="ok">통과</td></tr>
-    <tr><td>추첨 시작 시 크레딧 차감, 추첨 중 지폐기 차단</td><td class="ok">통과</td></tr>
-    <tr><td>◀ ▶ 게임 수 변경</td><td class="ok">통과</td></tr>
+    <tr><td>추첨 시작 시 크레딧 차감, 추첨 중·용지 없음에도 결제 입력 허용(상시)</td><td class="ok">통과</td></tr>
+    <tr><td>손님 버튼 1개 · 넣은 금액으로 게임 수 자동</td><td class="ok">통과</td></tr>
+    <tr><td>설정 버튼 4개만으로 관리자 진입·PIN·탭 이동·값 변경·닫기</td><td class="ok">통과</td></tr>
+    <tr><td>대기 → 플레이 방법 표시, 돈 넣으면 닫힘</td><td class="ok">통과</td></tr>
     <tr><td>용지 없음 → 서비스 중지 → 보충 시 자동 복귀</td><td class="ok">통과</td></tr>
     <tr><td>출력 실패 → 관리자 호출 → 재출력</td><td class="ok">통과</td></tr>
     <tr><td>PIN 틀림 거부 / 0000 로그인 / 닫기 후 복귀</td><td class="ok">통과</td></tr>
     <tr><td>추첨 시간 60초 넘게 입력 → 60으로 제한</td><td class="ok">통과</td></tr>
-    <tr><td>추첨 시간 10초 → 실제 10.6초 (5fps에서)</td><td class="ok">통과</td></tr>
+    <tr><td>추첨 시간 10초 → 실제 9.6초 (9fps 소프트웨어 렌더링에서)</td><td class="ok">통과</td></tr>
     <tr><td>가산점 켜기 → 공별 배수 적용</td><td class="ok">통과</td></tr>
     <tr><td>하드웨어 점검 화면 버튼 표시</td><td class="ok">통과</td></tr>
     <tr><td>추첨 중 전원 차단 → 재시작 시 크레딧 복구</td><td class="ok">통과</td></tr>
     <tr><td>자바스크립트 오류 없음</td><td class="ok">통과</td></tr>
    </tbody></table>
-   <p class="small" style="margin-top:8px">총 24개 항목 24개 통과 (위 표는 묶어서 표시)</p></div>
+   <p class="small" style="margin-top:8px">총 31개 항목 31개 통과 (2026-12-02) (위 표는 묶어서 표시)</p></div>
   <div>
    <h3 style="margin-top:0">아직 확인 못 한 것</h3>
    <ul class="tight">
@@ -534,10 +538,10 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <h3 style="margin-top:0">다음 순서</h3>
    <ol class="tight">
     <li>C4(원본·호환 보드)에 APK 설치 → 3D 표시·FPS 확인, 60 FPS 근접이 되도록 내부 해상도 조정</li>
-    <li>손님 조작을 추첨 버튼 1개 흐름으로, 지폐 상시 투입, 설정 버튼 4개로 관리자 조작</li>
+    <li>(완료) 추첨 버튼 1개 흐름, 결제 상시 허용, 설정 버튼 4개로 관리자 조작, 대기 → 플레이 방법 화면 — 체험판에 반영</li>
     <li>프린터 모델 확정 → USB 또는 시리얼(RS-232) 연결 맞추기 → 실제 출력 확인</li>
     <li>결제·버튼 신호 형식 받기(보조 PCB 측) → 화면 프로그램 맞추기 → 하드웨어 점검 화면에서 확인</li>
-    <li>그래픽 소스 받아 FHD 기준으로 적용, 대기 화면 → 플레이 방법 영상(MP4) 추가</li>
+    <li>그래픽 소스 받아 FHD 기준으로 적용, 플레이 방법 영상(MP4) 제작해 넣기 (지금은 내장 안내 화면)</li>
     <li>미니게임 모드(경품 추첨기·숫자 뽑기) 추가, 관리자에서 선택</li>
     <li>캐비닛 조립, 영수증 문구·상호 입력, PIN 변경, 설치 전 법·표현 확인</li>
    </ol>
@@ -568,7 +572,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  </div>
 </div></section>
 
-<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v1.2 (2026-12-02) · 화면 캡처와 수치는 2026-11-30 테스트 결과입니다 (버튼 3개·지폐기 차단 등 이전 동작 기준). 본 기계는 번호 추천 영수증을 판매하며 복권을 판매하지 않습니다.</div></footer>
+<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v1.2 (2026-12-02) · 화면 캡처와 수치는 2026-12-02 테스트 결과입니다 (추첨 버튼 1개·결제 상시 허용 반영). 본 기계는 번호 추천 영수증을 판매하며 복권을 판매하지 않습니다.</div></footer>
 
 <script>
 {
