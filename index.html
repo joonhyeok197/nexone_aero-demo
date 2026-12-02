@@ -146,7 +146,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <div class="cab">
   <img src="img/cabinet.jpg" alt="번호 1~9가 표시된 캐비닛 전면 배치도 (버튼 3개였던 이전 배치)">
   <ol class="legend">
-   <li><b>상단 간판</b> — 브랜드 LED 간판. 전원은 보조 PCB가 켜고 끕니다.</li>
+   <li><b>상단 간판</b> — 브랜드 LED 간판. 앱과 무관한 상시 조명.</li>
    <li><b>32인치 세로 모니터 (비터치)</b> — 1080×1920. 앱이 9:16으로 화면을 꽉 채웁니다.</li>
    <li><b>추첨 버튼 1개 <span class="tag">v1.2 변경</span></b> — 램프 내장 아케이드 버튼. 게임 수는 넣은 금액으로 정해지고, 버튼은 추첨 시작·빠르게 보기만 합니다. (그림은 ◀ ▶가 있던 이전 배치)</li>
    <li><b>지폐 투입구 <span class="tag g">INPUT</span></b> — 펄스 출력 지폐기. 투입은 <b>상시 열어 두고</b> 들어온 돈은 크레딧으로 쌓습니다.</li>
@@ -154,20 +154,20 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <li><b>영수증 출구 <span class="tag r">OUTPUT</span></b> — 80mm 감열 프린터(오토커터). 추첨이 끝난 뒤 마지막 단계에서만 동작합니다.</li>
    <li><b>스피커 · 통풍구</b> — 녹음한 기계 소리·안내 음성 출력, 보드 냉각.</li>
    <li><b>관리자 문 (잠금)</b> — 안쪽에 <b>보조 PCB와 설정 버튼 4개</b>, USB 키보드·마우스 보관. 설정 버튼만으로도 관리자 화면을 조작할 수 있게 합니다.</li>
-   <li><b>LED 라인</b> — 측면 조명. 전원은 보조 PCB가 제어합니다.</li>
+   <li><b>LED 라인</b> — 측면 조명.</li>
   </ol>
  </div>
 </div></section>
 
 <section class="band" id="system"><div class="in">
  <h2>입력·출력을 분리한 구조</h2>
- <p class="lead">결제(입력)와 프린터(출력)를 앱 본체와 떼어 두었습니다. 지폐기·카드 단말·프린터 모델이 바뀌어도 화면·추첨 코드는 그대로 두고 연결부만 바꾸면 됩니다. 추첨은 전부 화면 안에서 하므로 공 인식 센서·모터는 없고, 출력은 <b>화면과 영수증 프린터</b> 두 가지입니다. 지폐 인식·버튼·LED 전원은 C4 옆의 <b>보조 PCB</b> 하나가 맡습니다.</p>
+ <p class="lead">결제(입력)와 프린터(출력)를 앱 본체와 떼어 두었습니다. 지폐기·카드 단말·프린터 모델이 바뀌어도 화면·추첨 코드는 그대로 두고 연결부만 바꾸면 됩니다. 추첨은 전부 화면 안에서 하므로 공 인식 센서·모터는 없고, 출력은 <b>화면과 영수증 프린터</b> 두 가지입니다. 지폐·카드·버튼 신호는 <b>보조 PCB</b>가 모아 C4로 보냅니다. C4는 화면을 보여 주는 장비입니다.</p>
  <div class="sys">
   <div class="col inp"><h4>INPUT · 결제 / 버튼</h4>
    <div class="node"><b>지폐기</b><small>펄스 1개 = 1,000원 · 상시 투입</small></div>
    <div class="node"><b>카드 단말 (확장)</b><small>VAN 단말 SDK → 같은 "투입 금액" 이벤트</small></div>
    <div class="node"><b>추첨 버튼 ●</b><small>+ 안쪽 설정 버튼 4개</small></div>
-   <div class="node hl"><b>보조 PCB (자체 제작)</b><small>지폐 펄스 집계 · 버튼 디바운스 · 버튼 램프 · LED 간판·라인 전원 제어 · USB 시리얼로 C4와 통신</small></div>
+   <div class="node hl"><b>보조 PCB</b><small>지폐·카드·버튼 신호를 모아 C4로 전달 (설계·제작은 PCB 담당 측)</small></div>
   </div>
   <div class="arrow" aria-hidden="true">→</div>
   <div class="col core"><h4>CORE · ODROID-C4 (원본·호환 보드, 안드로이드)</h4>
@@ -180,11 +180,10 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <div class="col out"><h4>OUTPUT · 화면 / 영수증</h4>
    <div class="node"><b>모니터 (FHD)</b><small>HDMI · 세로 1080×1920 · 소리는 모니터 스피커</small></div>
    <div class="node hl"><b>영수증 프린터 (맨 마지막 단계)</b><small>USB 또는 RS-232 시리얼 · ESC/POS 비트맵 출력 · 용지 상태 확인</small></div>
-   <div class="node"><b>LED 조명</b><small>간판 · 측면 라인 · 버튼 램프 — 보조 PCB 경유</small></div>
   </div>
  </div>
  <h3>보조 PCB 통신 규칙 (안 · 115200bps, 한 줄씩)</h3>
- <p class="small">지금 시제품 IO 보드(Pro Micro)의 규칙을 그대로 이어 쓰고, 버튼·LED 명령만 늘리는 안입니다. 보조 PCB 사양이 정해지면 맞춥니다.</p>
+ <p class="small">C4가 받는 신호 형식은 보조 PCB 측 규칙에 맞춥니다. 아래는 지금 PC 시험용 시제품 기준입니다.</p>
  <div class="scroll"><table class="stack">
   <thead><tr><th>방향</th><th>내용</th><th>예시</th></tr></thead>
   <tbody>
@@ -193,7 +192,6 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td>보드 → 앱</td><td>생존 신호 (1초마다, 6초 끊기면 "점검 중")</td><td><code>H</code></td></tr>
    <tr><td>앱 → 보드</td><td>(선택) 지폐기 허용/차단 — <b>기본은 상시 허용</b>, 차단은 관리자 설정으로만</td><td><code>A,1</code> / <code>A,0</code></td></tr>
    <tr><td>앱 → 보드</td><td>버튼 램프 끔/켬/깜빡임</td><td><code>L,S,2</code></td></tr>
-   <tr><td>앱 → 보드</td><td>LED 채널 전원·밝기·모드 (간판·측면 라인) <span class="tag">예정</span></td><td><code>P,1,100</code></td></tr>
   </tbody></table></div>
 </div></section>
 
@@ -205,7 +203,6 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <tbody>
    <tr><td><b>지폐기 → 보조 PCB</b></td><td>펄스 (투입 상시 허용)</td><td>펄스 1개 = 1,000원(설정), 20ms 미만은 노이즈로 무시, 300ms 간격이면 한 장으로 확정. 투입 차단(INHIBIT)은 선택 기능</td><td><span class="tag g">시제품 구현</span></td></tr>
    <tr><td><b>버튼 → 보조 PCB</b></td><td>접점 입력</td><td>추첨 버튼 1개 + 안쪽 설정 버튼 4개</td><td><span class="tag">예정</span></td></tr>
-   <tr><td><b>보조 PCB → LED</b></td><td>전원 스위칭 (12V 계열)</td><td>간판·측면 LED 라인·버튼 램프. 채널 수·전압은 PCB 설계 때 확정</td><td><span class="tag">예정</span></td></tr>
    <tr><td><b>보조 PCB ↔ C4</b></td><td>USB 시리얼 115200bps 8N1</td><td>줄 단위 텍스트 (위 “보조 PCB 통신 규칙” 표)</td><td><span class="tag g">시제품 구현</span></td></tr>
    <tr><td><b>C4 → 프린터 (USB)</b></td><td>USB 직결</td><td>ESC/POS 래스터 <code>GS v 0</code> — 영수증 전체를 576도트(80mm, 203dpi) 흑백 이미지로 출력, 상태 확인 <code>DLE EOT 4</code></td><td><span class="tag g">구현</span></td></tr>
    <tr><td><b>C4 → 프린터 (시리얼)</b></td><td>RS-232 (USB-시리얼 변환기 또는 보드 UART)</td><td>같은 점 단위 데이터를 시리얼로 전송. 관리자에서 연결 방식·통신 속도 선택</td><td><span class="tag">예정</span></td></tr>
@@ -417,11 +414,11 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><b>OS</b></td><td>안드로이드 (7 이상, 하드커널 공식 Android 9 또는 호환 보드 제공 이미지)</td><td>WebView가 오래됐으면 최신 Android System WebView로 업데이트</td></tr>
    <tr><td><b>모니터</b></td><td><b>FHD(1920×1080)</b> IPS, HDMI, 세로 거치, 비터치</td><td>해상도는 FHD로 통일 (4K 사용 안 함). 크기는 기계에 맞춰 선택. 상시 운영이면 상업용 디스플레이 권장</td></tr>
    <tr><td><b>지폐기</b></td><td>펄스 출력. 투입은 상시 허용으로 운영 (inhibit 입력은 있으면 선택 사용)</td><td>1천원권만 받도록 설정 권장 (잔돈 반환 없음)</td></tr>
-   <tr><td><b>보조 PCB</b> <span class="tag">예정</span></td><td>MCU + 포토커플러(지폐 펄스) + 버튼 입력 5개 + LED 전원 스위칭(MOSFET, 여러 채널) + 단자대, C4와 USB 시리얼</td><td>LED 전원 때문에 아두이노 단독 대신 자체 PCB(또는 보조 파워보드)로. 지금 시제품: Pro Micro 펌웨어 <code>firmware/nexone_io</code></td></tr>
-   <tr><td><b>버튼</b></td><td>LED 아케이드 추첨 버튼 1개 + 안쪽 설정 버튼 4개 (보조 PCB에 실장)</td><td>램프 12V면 PCB 드라이버 경유</td></tr>
+   <tr><td><b>보조 PCB</b></td><td>지폐·카드·버튼 입력을 모아 C4로 전달</td><td>설계·제작은 PCB 담당 측. PC 시험용 시제품: Pro Micro 펌웨어 <code>firmware/nexone_io</code></td></tr>
+   <tr><td><b>버튼</b></td><td>LED 아케이드 추첨 버튼 1개 + 안쪽 설정 버튼 4개</td><td>배선은 보조 PCB 측</td></tr>
    <tr><td><b>프린터</b></td><td>80mm 키오스크 감열 프린터, <b>USB 또는 RS-232 시리얼</b>, ESC/POS, <b>래스터(GS v 0)</b>, 오토커터, 용지 부족 센서</td><td>시리얼 프린터 지원은 예정. 대용량 롤 권장</td></tr>
    <tr><td><b>소리</b></td><td>HDMI 오디오(모니터 스피커) 또는 USB 사운드카드 + 앰프 + 스피커</td><td>C4에는 3.5mm 이어폰 단자가 없음</td></tr>
-   <tr><td><b>전원</b></td><td>12V(보드·지폐기·LED) + 24V(프린터) SMPS, 누전차단기, 퓨즈</td><td>LED는 보조 PCB가 스위칭. USB 허브는 전원 공급형</td></tr>
+   <tr><td><b>전원</b></td><td>12V(보드·지폐기) + 24V(프린터) SMPS, 누전차단기, 퓨즈</td><td>USB 허브는 전원 공급형</td></tr>
    <tr><td><b>관리용</b></td><td>USB 키보드·마우스 (안쪽 보관), 냉각팬, 잠금장치</td><td></td></tr>
   </tbody></table></div>
  <h3>시제품 IO 보드 배선 (Pro Micro · 보조 PCB로 대체 예정)</h3>
@@ -452,7 +449,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><b>안드로이드 앱</b></td><td>Kotlin + WebView</td><td>Android 7(API 24) 이상, 빌드 SDK 34, JDK 17. 홈 앱 등록·부팅 자동 실행, USB 장치 연결</td></tr>
    <tr><td><b>USB 통신</b></td><td>usb-serial-for-android 3.8 · Android USB Host</td><td>보조 PCB(115200bps), USB 프린터. 같은 라이브러리로 USB-RS232 변환기(FTDI·CH340·PL2303·CP210x)도 지원</td></tr>
    <tr><td><b>화면 교체</b></td><td>외부 폴더 우선</td><td>기기 폴더에 화면·사운드 파일을 넣으면 APK 재설치 없이 교체</td></tr>
-   <tr><td><b>보조 PCB</b></td><td>자체 제작 (MCU 미정) · 시제품은 Arduino (ATmega32U4)</td><td>지폐 펄스 집계, 버튼 5개, 버튼 램프·LED 조명 전원 제어</td></tr>
+   <tr><td><b>보조 PCB</b></td><td>PCB 담당 측 제작 · 시제품은 Arduino (ATmega32U4)</td><td>지폐·카드·버튼 신호 → C4</td></tr>
    <tr><td><b>화면 성능 목표</b></td><td>60 FPS 근접 <span class="tag">v1.2 변경</span></td><td>3D 내부 해상도를 낮춰 그린 뒤 FHD로 확대해 프레임을 우선. 해상도 배율·저사양 모드는 관리자에서 조절</td></tr>
    <tr><td><b>빌드 · 테스트</b></td><td>GitHub Actions · Playwright</td><td>APK 자동 빌드, 안드로이드 에뮬레이터 흐름 테스트, 헤드리스 크롬 24항목 자동 테스트</td></tr>
   </tbody></table></div>
@@ -539,7 +536,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
     <li>C4(원본·호환 보드)에 APK 설치 → 3D 표시·FPS 확인, 60 FPS 근접이 되도록 내부 해상도 조정</li>
     <li>손님 조작을 추첨 버튼 1개 흐름으로, 지폐 상시 투입, 설정 버튼 4개로 관리자 조작</li>
     <li>프린터 모델 확정 → USB 또는 시리얼(RS-232) 연결 맞추기 → 실제 출력 확인</li>
-    <li>보조 PCB 사양 확정(지폐·버튼·LED 채널) → 통신 규칙 맞추기 → 하드웨어 점검 화면에서 확인</li>
+    <li>결제·버튼 신호 형식 받기(보조 PCB 측) → 화면 프로그램 맞추기 → 하드웨어 점검 화면에서 확인</li>
     <li>그래픽 소스 받아 FHD 기준으로 적용</li>
     <li>미니게임 모드(경품 추첨기·숫자 뽑기) 추가, 관리자에서 선택</li>
     <li>캐비닛 조립, 영수증 문구·상호 입력, PIN 변경, 설치 전 법·표현 확인</li>
@@ -549,7 +546,6 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
     <li><b>보드</b> — 모델명(원본/호환), 안드로이드·WebView 버전, APK 설치 가능 여부</li>
     <li><b>프린터</b> — 모델명, 용지 폭, 연결(USB/RS-232)과 통신 속도, 명령어 체계(ESC/POS 호환), 용지 상태 신호</li>
     <li><b>지폐기</b> — 모델명, 출력 방식(펄스/시리얼), 받는 권종</li>
-    <li><b>보조 PCB</b> — MCU, C4와 연결 방식(USB 시리얼/UART), LED 채널 수·전압·밝기 조절 여부, 설정 버튼 4개의 용도</li>
     <li><b>화면</b> — 모니터 크기, 가로/세로 설치</li>
     <li><b>그래픽 소스</b> — 파일 형식, 해상도, 상업 사용 가능 여부</li>
     <li><b>미니게임</b> — 번호 범위·개수 예시, 영수증 문구, 모드별 가격</li>
