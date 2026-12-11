@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에어볼 기계 3D 모델</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Malgun Gothic',sans-serif}
+  canvas{display:block}
+  #ui{position:fixed;left:12px;top:12px;display:flex;gap:8px}
+  #ui button{font:600 14px 'Malgun Gothic';padding:8px 14px;border-radius:8px;border:2px solid #fff;background:#111;color:#fff;cursor:pointer}
+  body.light #ui button{border-color:#111;background:#fff;color:#111}
+  body.shot #ui{display:none}
+</style>
+</head>
+<body>
+<div id="ui">
+  <button id="bTheme">다크 모드 끄기</button>
+  <button id="bAir">공기 켜기/끄기</button>
+</div>
+<!-- 파일을 더블클릭해 열어도 되도록 three.js 까지 한 파일로 묶은 것. 원본: 에어볼기계.js
+     고친 뒤 다시 묶기: node_modules/.bin/esbuild 에어볼기계.js --bundle --format=iife --minify --outfile=에어볼기계.bundle.js -->
+<script>
+window.addEventListener('error',function(e){var d=document.createElement('pre');d.style.cssText='position:fixed;left:12px;bottom:12px;right:12px;color:#fff;background:#600;padding:12px;font:14px monospace;white-space:pre-wrap';d.textContent='화면을 그리지 못했습니다: '+e.message;document.body.appendChild(d);});
+</script>
+<script src="./에어볼기계.bundle.js"></script>
+</body>
+</html>

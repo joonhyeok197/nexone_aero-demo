@@ -3,82 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>넥스원 에어로 기획서</title>
+<title>넥스원 에어로 기획서 v2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 제조사 출시 기획서 — 확신 있고 명확하게, 수치는 실제 테스트 값만
-   IDEA: 노란 캐비닛 자체가 표지. 기계의 입력(결제)→본체→출력(프린터) 흐름을 문서 구조로
-   PICTURE: 실제 화면을 합성한 캐비닛 전면 목업 + 실제 앱 캡처
-   COLOUR: 캐비닛 노랑 #f5b800 · 화면 남색 #0b1640 · 로또 빨강 #e8343a
+   IDEA: v2.0 디자인 컨셉 = 3D 에어볼 기계(유리 구·크롬 배관) + 다크 모드 켬/끔. 기획서도 같은 두 테마로 보인다
+   COLOUR: 켬 = A02 고대비 블랙·화이트 (#000 / #fff, 강조 = 흰색 + 밑줄) · 끔 = A07 흰 바탕 (#fff / #111, 강조 #0047B3 + 밑줄)
    TYPE / LAYOUT: Noto Sans KR 900 제목, 본문 16px · 1180px 폭, 섹션 밴드 */
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0b0f1e);--ink:light-dark(#141a2e,#e8ecf7);--mute:light-dark(#5b6580,#9aa6c4);
- --line:light-dark(#e2e6f0,#232a44);--card:light-dark(#f6f7fb,#121832);--y:#f5b800;--yd:#c98f00;--navy:#0b1640;--red:#e8343a;--blue:#2463d8}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark]{color-scheme:dark;
+ --bg:#000;--card:#141414;--ink:#fff;--mute:#b8b8b8;--line:#3a3a3a;--acc:#fff;--accInk:#000;--soft:#1f1f1f;
+ --red:#ff7b7b;--green:#5fdc8f;--blue:#8fb8ff}
+:root[data-theme=light]{color-scheme:light;
+ --bg:#fff;--card:#f4f5f7;--ink:#111;--mute:#4a4a4a;--line:#d2d5db;--acc:#0047B3;--accInk:#fff;--soft:#e9eef8;
+ --red:#b3141b;--green:#0b6b34;--blue:#0047B3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
-h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);border-top:1px solid var(--line)}.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.18;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;margin-bottom:10px}
 h3{font-size:19px;font-weight:900;margin:28px 0 10px}
-p{margin:0 0 12px}.lead{font-size:17px;color:var(--mute);max-width:760px;margin-bottom:24px}
-.small{font-size:13.5px;color:var(--mute)}
-a{color:var(--blue)}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:4px}
+p{margin:0 0 12px}.lead{font-size:17px;color:var(--mute);max-width:780px;margin-bottom:24px}
+.small{font-size:14px;color:var(--mute)}
+b,strong{font-weight:700}
+em{font-style:normal;font-weight:700;color:var(--acc);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a{color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.92em;background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.only-light{display:none!important}:root[data-theme=light] .only-light{display:block!important}:root[data-theme=light] .only-dark{display:none!important}
 
-/* 표지 */
-.hero{background:var(--y);color:#2a1d00;padding:clamp(28px,5vw,72px) max(5vw,16px) 0;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:-.01em}
-.hero .sub{font-size:18px;font-weight:700;margin:14px 0 26px;max-width:560px}
+/* 표지: 3D 에어볼 기계 */
+.hero{background:var(--bg);padding:clamp(28px,5vw,72px) max(5vw,16px) 0;overflow:hidden;
+ background-image:radial-gradient(ellipse 60% 70% at 72% 55%,var(--soft),transparent 70%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:900;letter-spacing:-.01em}
+.hero .sub{font-size:18px;margin:14px 0 26px;max-width:580px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:clamp(24px,4vw,56px)}
-.kpi{background:#fff6d6;border:2px solid #2a1d00;border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.1}.kpi span{font-size:13.5px;font-weight:500}
-.hero figure{margin:0;align-self:end}.hero figure img{display:block;width:100%;max-width:400px;margin:0 auto -6px;filter:drop-shadow(0 22px 30px rgba(60,35,0,.45))}
-@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure img{max-width:340px}}
+.kpi{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.1}.kpi span{font-size:14px;color:var(--mute)}
+.hero figure{margin:0}.hero figure img{display:block;width:100%;max-width:440px;margin:0 auto;border-radius:18px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure img{max-width:360px}}
 
-nav.toc{position:sticky;top:0;z-index:9;background:var(--navy);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
-nav.toc a{flex:none;color:#cfe0ff;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px}
-nav.toc a:hover,nav.toc a:focus-visible{background:#1d2c66;color:#fff;outline:none}
+nav.toc{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.themebtn{flex:none;margin-left:auto;position:sticky;right:0;box-shadow:-14px 0 10px var(--bg);font:700 14px "Noto Sans KR",sans-serif;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.themebtn i{width:34px;height:20px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.themebtn i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:left .15s}
+.themebtn[aria-pressed=true] i::after{left:17px}
 
 .alt{background:var(--card)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
-.alt .box{background:var(--bg)}
 .box h4{margin:0 0 6px;font-size:16px;font-weight:900}
-ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:3px 0}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff1c2;color:#6b4800}
-.tag.r{background:#ffe1e2;color:#a51d22}.tag.b{background:#dfe9ff;color:#173f99}.tag.g{background:#dcf5e6;color:#11673a}
+ul.tight,ol.tight{margin:6px 0 0;padding-left:20px}ul.tight li,ol.tight li{margin:3px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;color:var(--ink);vertical-align:middle}
+.tag.r{color:var(--red)}.tag.b{color:var(--blue)}.tag.g{color:var(--green)}.tag.new{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 
 /* 캐비닛 범례 */
 .cab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
 .cab img{width:100%;max-width:420px;border-radius:12px;display:block;margin:0 auto}
 ol.legend{list-style:none;margin:0;padding:0;counter-reset:l}
 ol.legend li{counter-increment:l;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line)}
-ol.legend li::before{content:counter(l);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+ol.legend li::before{content:counter(l);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;display:grid;place-items:center;font-size:15px}
 @media(max-width:820px){.cab{grid-template-columns:minmax(0,1fr)}}
 
 /* 시스템 구성도 */
 .sys{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr) 40px minmax(0,1fr);align-items:stretch}
-.col{border-radius:16px;padding:16px;border:2px solid}
+.col{border-radius:16px;padding:16px;border:2px solid;background:var(--bg)}
 .col h4{margin:0 0 10px;font-size:15px;font-weight:900;letter-spacing:.02em}
-.col.inp{border-color:#2aa65a;background:light-dark(#effaf3,#0f2219)}.col.core{border-color:var(--navy);background:light-dark(#eef1fb,#121a3a)}.col.out{border-color:var(--red);background:light-dark(#fff1f1,#2a1214)}
-.node{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:14px}
+.col.inp{border-color:var(--green)}.col.core{border-color:var(--ink)}.col.out{border-color:var(--red)}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:14px}
 .node b{display:block;font-size:14.5px}.node small{color:var(--mute)}
-.node.hl{border:2px solid var(--y)}
+.node.hl{border:2px solid var(--acc)}
 .arrow{display:grid;place-items:center;color:var(--mute);font-size:26px;font-weight:900}
 @media(max-width:900px){.sys{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:34px}}
 
 /* 화면 흐름 */
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 18px}
-.st{background:var(--navy);color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;font-size:15px}
-.st small{display:block;font-weight:500;color:#b9c8ff;font-size:12.5px}
-.st.y{background:var(--y);color:#2a1d00}.st.y small{color:#5a4200}.st.r{background:var(--red)}.st.r small{color:#ffd9da}
+.st{background:var(--card);color:var(--ink);border:2px solid var(--ink);font-weight:900;border-radius:12px;padding:10px 14px;font-size:15px}
+.st small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.st.y{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.st.y small{color:var(--accInk)}.st.r{border-color:var(--red)}
 .fa{color:var(--mute);font-weight:900}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
 .shots figure{flex:0 0 min(260px,70vw);margin:0;scroll-snap-align:start}
@@ -86,25 +96,50 @@ ol.legend li::before{content:counter(l);position:absolute;left:0;top:10px;width:
 .shots figcaption{font-size:13.5px;margin-top:6px;color:var(--mute)}.shots figcaption b{color:var(--ink)}
 .shots.wide figure{flex-basis:min(330px,80vw)}
 .navbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
-.navbtn button{font:inherit;font-weight:700;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.navbtn button:focus-visible{outline:3px solid var(--y)}
+.navbtn button{font:inherit;font-weight:700;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 
 table{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg)}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13.5px;color:var(--mute);font-weight:700;background:var(--card)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ok{color:#11804a;font-weight:700}.no{color:#c3262c;font-weight:700}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
 .big{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1}
-.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--y)}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
 .meter.r i{background:var(--red)}.meter.b i{background:var(--blue)}
-.ball{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:900;font-size:13.5px;margin:2px;text-shadow:0 1px 2px rgba(0,0,0,.5);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0,var(--c) 40%,var(--c) 62%,rgba(0,0,0,.35) 100%)}
+.ball{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:900;font-size:13.5px;margin:2px;-webkit-text-stroke:3px #111;paint-order:stroke fill;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0,var(--c) 38%,var(--c) 64%,rgba(0,0,0,.3) 100%)}
 .risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.risk .box{border-left:5px solid var(--y)}.risk .box.hi{border-left-color:var(--red)}
+.risk .box{border-left:5px solid var(--acc)}.risk .box.hi{border-left-color:var(--red)}
 @media(max-width:820px){.risk{grid-template-columns:minmax(0,1fr)}}
-.callout{background:#fff6d6;color:#2a1d00;border-radius:14px;padding:16px 18px;border:2px solid var(--y)}
-footer{background:var(--navy);color:#b9c8ff;font-size:14px}
+.callout{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px;border:2px solid var(--acc)}
+footer{background:var(--bg);color:var(--mute);font-size:14px}
+
+/* 디자인 컨셉 */
+.theme2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.theme2{grid-template-columns:minmax(0,1fr)}}
+.tcard{border-radius:16px;padding:20px;border:2px solid}
+.tcard.d{background:#000;color:#fff;border-color:#fff}.tcard.l{background:#fff;color:#111;border-color:#111}
+.tcard h4{margin:0 0 4px;font-size:18px;font-weight:900}.tcard p{margin:0 0 10px}
+.tcard .em{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tcard.d .em{color:#fff}.tcard.l .em{color:#0047B3}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sw span{display:flex;align-items:center;gap:6px;font:600 13px Consolas,monospace}
+.sw span::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--c);border:1.5px solid currentColor}
+.tbtn{display:inline-block;font-weight:900;border-radius:999px;padding:8px 20px;margin-top:4px}
+.tcard.d .tbtn{background:#fff;color:#000}.tcard.l .tbtn{background:#0047B3;color:#fff}
+.tcard figure{margin:12px 0 0}.tcard figure img{width:100%;border-radius:10px;display:block}
+.figs{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.figs figure{margin:0}.figs img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+.figs figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}.figs figcaption b{color:var(--ink)}
+@media(max-width:820px){.figs{grid-template-columns:minmax(0,1fr)}}
+.parts td:first-child{white-space:nowrap;font-weight:700}
+.pnum{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:900;margin-right:6px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+.path span{border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;background:var(--bg)}
+.path span.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.path i{font-style:normal;color:var(--mute);font-weight:900}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}}
 </style>
+<script>(function(){var t=null;try{t=localStorage.getItem('nx-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark'})()</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -112,32 +147,135 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
 <header class="hero">
  <div class="in">
   <div>
-   <span class="tag">제품 기획서 v1.2 · 2026.12.02</span>
+   <span class="tag new">제품 기획서 v2.0 · 2026.12.11 · 디자인 컨셉 반영</span>
    <h1 style="margin-top:14px">넥스원 에어로<br>3D 로또번호 추첨 자판기</h1>
-   <p class="sub">실제 로또 추첨기를 3D 물리로 재현했습니다. 45개 공이 부딪히며 섞이고, 배출구로 먼저 올라온 공이 그대로 번호가 됩니다. 손님은 번호가 찍힌 영수증을 받아 복권방에서 로또를 삽니다.</p>
+   <p class="sub">유리 구와 크롬 배관으로 된 <em>3D 에어볼 기계</em> 안에서 45개 공이 실제 물리로 섞이고, 배출구에 먼저 올라온 공이 그대로 번호가 됩니다. 화면은 <em>다크 모드 켬/끔</em> 두 가지로, 관리자에서 고릅니다. 손님은 번호가 마킹된 번호 용지를 받아 복권방에서 로또를 삽니다.</p>
    <div class="kpis">
     <div class="kpi"><b>45개 · 실물리</b><span>미리 정한 결과 없음</span></div>
+    <div class="kpi"><b>다크 모드 켬/끔</b><span>글자 대비 21:1 / 18.9:1 (KWCAG 2.2)</span></div>
     <div class="kpi"><b>10~60초</b><span>추첨 시간 직접 설정 (오차 ±1초 내)</span></div>
     <div class="kpi"><b>4,500회 고름</b><span>번호별 빈도 78~122회, 치우침 없음</span></div>
-    <div class="kpi"><b>24 / 24</b><span>전체 흐름 자동 테스트 통과</span></div>
    </div>
   </div>
-  <figure><img src="img/cabinet_hero.png" alt="노란 캐비닛 전면 목업. 세로 32인치 화면에 3D 추첨기가 돌아가고 아래에 추첨 버튼 1개, 지폐 투입구, 카드 단말 자리, 영수증 출구가 있다"></figure>
+  <figure>
+   <img class="only-dark" src="img/m_dark_front.jpg" alt="다크 모드의 3D 에어볼 기계. 검은 바탕에 투명한 유리 구, 위에는 크롬 매니폴드와 굴뚝, 오른쪽 J자 크롬관에서 이어진 유리 튜브가 구 위를 가로질러 왼쪽으로 내려와 받침 앞 결과 레일로 이어진다. 레일 오른쪽 끝부터 뽑힌 공이 나온 순서대로 줄 서 있다. 구 안에 색 공들이 떠 있다">
+   <img class="only-light" src="img/m_light_front.jpg" alt="다크 모드를 끈 3D 에어볼 기계. 흰 바탕에 같은 유리 구·크롬 배관 기계">
+  </figure>
  </div>
 </header>
 
 <nav class="toc" aria-label="목차">
- <a href="app/"><b>▶ 추첨기 직접 체험</b></a><a href="airball/"><b>▶ 에어볼 디자인 시안</b></a><a href="#biz">사업 구조</a><a href="#cabinet">기계 구성</a><a href="#system">입력·출력 구조</a><a href="#comm">장비 통신</a><a href="#flow">화면 흐름</a><a href="#controls">버튼·조작</a><a href="#draw">추첨 엔진</a><a href="#boost">번호 통계·가산점</a><a href="#admin">관리자</a><a href="#modes">미니게임 모드</a><a href="#receipt">영수증</a><a href="#sound">사운드</a><a href="#hw">하드웨어 사양</a><a href="#stack">기술 사양</a><a href="#engine">엔진 비교</a><a href="#risks">주의사항</a><a href="#tests">테스트</a><a href="#next">진행 순서·확인할 것</a>
+ <a href="app/"><b>▶ 추첨기 직접 체험</b></a><a href="airball/"><b>▶ 에어볼 디자인 시안</b></a><a href="#biz">사업 구조</a><a href="#design">디자인 컨셉</a><a href="#model">3D 기계 모델링</a><a href="#cabinet">기계 구성</a><a href="#system">입력·출력 구조</a><a href="#comm">장비 통신</a><a href="#flow">화면 흐름</a><a href="#controls">버튼·조작</a><a href="#draw">추첨 엔진</a><a href="#boost">번호 통계·가산점</a><a href="#admin">관리자</a><a href="#modes">미니게임 모드</a><a href="#receipt">번호 용지</a><a href="#sound">사운드</a><a href="#hw">하드웨어 사양</a><a href="#stack">기술 사양</a><a href="#engine">엔진 비교</a><a href="#risks">주의사항</a><a href="#tests">테스트</a><a href="#next">진행 순서·확인할 것</a>
+ <button class="themebtn" id="themeBtn" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>다크 모드 켬</span></button>
 </nav>
 
 <section class="band" id="biz"><div class="in">
- <h2>사업 구조: 번호 추천 영수증 판매</h2>
- <p class="lead">돈을 걸거나 경품을 주는 기계가 아닙니다. 손님은 1게임 금액을 내고 번호 6개가 찍힌 영수증을 받습니다. 실제 로또 구매는 손님이 복권방에서 합니다.</p>
+ <h2>사업 구조: 번호 용지 판매</h2>
+ <p class="lead">돈을 걸거나 경품을 주는 기계가 아닙니다. 손님은 1게임 금액을 내고 번호 6개가 마킹된 번호 용지를 받습니다. 실제 로또 구매는 손님이 복권방에서 합니다.</p>
  <div class="grid3">
-  <div class="box"><h4>손님이 얻는 것</h4><p>3D 추첨 연출을 보는 재미 + A~E 게임 번호가 찍힌 영수증. 복권방 OMR 용지에 그대로 옮겨 적으면 됩니다.</p></div>
+  <div class="box"><h4>손님이 얻는 것</h4><p>3D 추첨 연출을 보는 재미 + A~E 게임 번호가 마킹된 번호 용지. 복권방 OMR 용지에 그대로 옮겨 적으면 됩니다.</p></div>
   <div class="box"><h4>기계가 하지 않는 것</h4><ul class="tight"><li>복권 판매·대행</li><li>경품·환전·당첨금 지급</li><li>"당첨 확률이 올라간다"는 표시</li></ul></div>
   <div class="box"><h4>기본 요금 (관리자에서 변경)</h4><p><b>1게임 1,000원</b>, 한 번에 최대 5게임, 투입 한도 10,000원. 잔돈 반환 장치가 없으니 1천원권만 받도록 지폐기를 설정하는 것을 권장합니다.</p></div>
  </div>
+</div></section>
+
+<section class="band" id="design"><div class="in">
+ <h2>디자인 컨셉: 다크 모드 켬/끔 <span class="tag new">v2.0 새로</span></h2>
+ <p class="lead">화면 색은 두 가지 테마만 둡니다. 안내 영상에서 시험한 접근성 스킨 두 개(A02 고대비 블랙·화이트, A07 흰 바탕)를 그대로 가져와 <em>다크 모드 켬</em>과 <em>다크 모드 끔</em>으로 정했습니다. 관리자에서 켜고 끄며, 이 기획서도 목차 오른쪽 버튼으로 같은 두 테마를 볼 수 있습니다.</p>
+ <div class="theme2">
+  <div class="tcard d">
+   <h4>다크 모드 켬 <span style="font-weight:500;font-size:14px">· 기본값 · A02</span></h4>
+   <p>검은 바탕에 흰 글자. 기계의 크롬·유리 반사가 가장 또렷하게 보이고, 어두운 매장에서 눈부시지 않습니다.</p>
+   <div class="sw"><span style="--c:#000">#000 바탕</span><span style="--c:#fff">#fff 글자·강조</span><span style="--c:#b8b8b8">#b8b8b8 보조</span></div>
+   <p>강조는 <span class="em">흰색 + 밑줄</span> · 글자 대비 <b>21:1</b> · 보조 글자 10.6:1</p>
+   <span class="tbtn">추첨하기</span>
+   <figure><img src="img/m_dark_three.jpg" alt="다크 모드 켬 상태의 3D 에어볼 기계를 비스듬히 본 모습" loading="lazy"></figure>
+  </div>
+  <div class="tcard l">
+   <h4>다크 모드 끔 <span style="font-weight:500;font-size:14px">· A07</span></h4>
+   <p>흰 바탕에 검은 글자, 강조는 파랑. 밝은 매장이나 낮 시간대, 사진·영상 홍보물에 맞습니다.</p>
+   <div class="sw"><span style="--c:#fff">#fff 바탕</span><span style="--c:#111">#111 글자</span><span style="--c:#0047B3">#0047B3 강조</span></div>
+   <p>강조는 <span class="em">파랑 + 밑줄</span> · 글자 대비 <b>18.9:1</b> · 강조 8.2:1</p>
+   <span class="tbtn">추첨하기</span>
+   <figure><img src="img/m_light_three.jpg" alt="다크 모드 끔 상태의 3D 에어볼 기계를 비스듬히 본 모습" loading="lazy"></figure>
+  </div>
+ </div>
+
+ <h3>테마별로 바뀌는 것</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>항목</th><th>다크 모드 켬</th><th>다크 모드 끔</th></tr></thead>
+  <tbody>
+   <tr><td><b>화면 바탕</b></td><td>검정 #000, 기계 뒤만 아주 살짝 밝게</td><td>흰색 → 연회색 세로 그라데이션</td></tr>
+   <tr><td><b>글자 · 자막</b></td><td>흰 글자, 검은 자막 상자</td><td>검은 글자, 흰 자막 상자</td></tr>
+   <tr><td><b>강조 · 버튼</b></td><td>흰색 + 밑줄 / 흰 버튼에 검은 글자</td><td>파랑 #0047B3 + 밑줄 / 파란 버튼에 흰 글자</td></tr>
+   <tr><td><b>3D 조명</b></td><td>어두운 스튜디오, 크롬에 흰 줄 반사</td><td>밝은 스튜디오, 크롬이 은색으로</td></tr>
+   <tr><td><b>기계 · 공</b></td><td colspan="2">모양·재질·공 색은 같음. 받침만 검은 금속 (두 테마 공통)</td></tr>
+   <tr><td><b>안내 영상 (MP4)</b></td><td>v8 A02 고대비 블랙·화이트</td><td>v9 A07 흰 바탕</td></tr>
+  </tbody></table></div>
+
+ <div class="grid2" style="margin-top:18px">
+  <div class="box"><h4>접근성 기준 (한국형 웹 콘텐츠 접근성 지침 2.2)</h4>
+   <ul class="tight">
+    <li>글자 대비 4.5:1 이상 → 두 테마 모두 <b>7:1 이상</b></li>
+    <li>색만으로 구분하지 않음 → 강조는 색 + 밑줄</li>
+    <li>버튼·기계 선 같은 그래픽 대비 3:1 이상</li>
+    <li>깜빡이는 효과·움직이는 줄무늬 배경 없음</li>
+   </ul></div>
+  <div class="box"><h4>설정 위치</h4>
+   <p>관리자 &gt; 화면 설정 &gt; <b>다크 모드 [켬 / 끔]</b> (기본 켬). 안쪽 설정 버튼 4개로도 바꿀 수 있습니다. 바꾸면 손님 화면, 3D 배경과 조명, 번호 용지 미리보기가 함께 바뀝니다. 플레이 방법 영상은 테마에 맞는 파일을 틉니다.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="model"><div class="in">
+ <h2>3D 에어볼 기계 모델링 <span class="tag new">v2.0 새로</span></h2>
+ <p class="lead">추첨기는 지금 앱처럼 <b>실시간 3D + 실제 물리</b>로 갑니다. 모양만 참고 이미지(유리 구 + 크롬 배관 에어볼 기계)처럼 바꿨습니다. 참고 이미지 가운데의 로고와 명판 글자는 AI로 만들 때 붙은 것이라 <b>넣지 않았고</b>, 명판은 빈 판으로 남겼습니다. 아래 그림은 모두 이 모델을 직접 렌더링한 것입니다.</p>
+ <div class="figs">
+  <figure>
+   <img class="only-dark" src="img/m_dark_front.jpg" alt="정면에서 본 3D 에어볼 기계, 다크 모드 켬" loading="lazy">
+   <img class="only-light" src="img/m_light_front.jpg" alt="정면에서 본 3D 에어볼 기계, 다크 모드 끔" loading="lazy">
+   <figcaption><b>정면 · 추첨 중 (공기 켬)</b> · 공이 떠서 섞이고, 뽑힌 공은 튜브를 타고 내려와 아래 레일에 나온 순서대로 줄 섬</figcaption>
+  </figure>
+  <div style="display:grid;gap:14px">
+   <figure><img class="only-dark" src="img/m_dark_close.jpg" alt="받침 앞 결과 레일을 가까이 본 모습. 오른쪽 끝 마개부터 7, 23, 41, 15 순서로 공이 줄 서 있다. 공마다 색 바탕에 흰 굵은 숫자와 검은 테두리" loading="lazy"><img class="only-light" src="img/m_light_close.jpg" alt="다크 모드 끔 상태에서 결과 레일을 가까이 본 모습" loading="lazy"><figcaption><b>가까이 · 결과 레일</b> · 오른쪽 끝이 첫 번째 공. 공 모양은 결과 공과 같음 (색 + 흰 숫자 + 검은 테두리, 흰 원 없음)</figcaption></figure>
+   <figure><img class="only-dark" src="img/m_dark_rest.jpg" alt="공기를 끈 상태. 공 45개가 모두 구 바닥에 쌓여 있고 튜브와 레일은 비어 있다" loading="lazy" style="max-height:420px;object-fit:cover;object-position:50% 60%"><img class="only-light" src="img/m_light_rest.jpg" alt="다크 모드 끔 상태에서 공기를 끈 모습" loading="lazy" style="max-height:420px;object-fit:cover;object-position:50% 60%"><figcaption><b>대기 · 공기 끔</b> · 45개 모두 구 바닥에, 튜브·레일은 비어 있음</figcaption></figure>
+  </div>
+ </div>
+
+ <h3>부품 구성</h3>
+ <div class="scroll"><table class="stack parts">
+  <thead><tr><th>부품</th><th>모양</th><th>재질</th><th>하는 일</th></tr></thead>
+  <tbody>
+   <tr><td><span class="pnum">1</span>유리 구</td><td>지름이 공의 약 9.5배인 구</td><td>얇은 투명 유리, 반사는 약하게</td><td>공 45개가 공기로 떠서 섞이는 곳</td></tr>
+   <tr><td><span class="pnum">2</span>아래 칼라 · 받침</td><td>크롬 칼라 + 원뿔 받침 + 크롬 테 2줄, 구 바닥 안에 송풍 돔</td><td>크롬, 검은 금속</td><td>송풍구. 바닥에 부드러운 그림자</td></tr>
+   <tr><td><span class="pnum">3</span>위 칼라 · 수직관 2개</td><td>구 꼭대기 크롬 칼라에서 위로 곧게</td><td>크롬, 이음 띠</td><td>배출구 → 매니폴드 연결</td></tr>
+   <tr><td><span class="pnum">4</span>매니폴드</td><td>가로 크롬관, 이음 띠 4개, 둥근 끝 마개, <b>빈 명판</b></td><td>크롬, 무광 금속 명판</td><td>위로 올라온 공이 지나가는 가로 통로</td></tr>
+   <tr><td><span class="pnum">5</span>배기 굴뚝 2개</td><td>매니폴드 위, 나팔 끝</td><td>크롬</td><td>공기가 빠지는 곳 (장식)</td></tr>
+   <tr><td><span class="pnum">6</span>J자 크롬관</td><td>매니폴드 오른쪽 끝에서 아래로 꺾임</td><td>크롬, 결합 띠</td><td>매니폴드를 지난 공을 유리 튜브로 넘김</td></tr>
+   <tr><td><span class="pnum">7</span>유리 낙하 튜브</td><td>구 앞 위를 가로질러 왼쪽으로 꺾인 뒤 곧게 아래로</td><td>얇은 유리, 속 빈 금속 띠 3개</td><td>뽑힌 공이 굴러 내려가는 모습을 보여 줌</td></tr>
+   <tr><td><span class="pnum">8</span>결과 레일</td><td>받침 앞을 가로지르는 유리 관, 오른쪽 끝 크롬 마개, 짧은 크롬 다리 2개</td><td>얇은 유리, 크롬</td><td>뽑힌 공이 <b>나온 순서대로</b> 줄 서는 곳 (오른쪽 끝이 첫 번째, 7칸)</td></tr>
+   <tr><td><span class="pnum">9</span>공 45개</td><td>번호대별 색 (1~10 노랑, 11~20 파랑, 21~30 빨강, 31~40 회색, 41~45 초록)</td><td>약한 광택</td><td>흰 굵은 숫자 + 검은 테두리. 결과 공·안내 영상 공과 같은 모양</td></tr>
+  </tbody></table></div>
+
+ <h3>공이 가는 길 (안)</h3>
+ <p>배출구에 <b>먼저 도달한 공이 번호가 된다</b>는 원칙은 그대로입니다. 길은 하나입니다. 공이 위로 올라가 크롬관을 지나고, 유리 튜브를 타고 자연스럽게 아래로 내려와 레일에 <b>나온 순서대로</b> 줄 섭니다.</p>
+ <div class="path"><span>유리 구</span><i>→</i><span class="on">배출구 문 열림</span><i>→</i><span>수직관 (위로)</span><i>→</i><span>매니폴드</span><i>→</i><span>J자 크롬관 (아래로)</span><i>→</i><span>유리 낙하 튜브</span><i>→</i><span class="on">결과 레일 · 순서대로</span></div>
+ <p class="small">이전 안에 있던 왼쪽 위 기울어진 포획 실린더와, 튜브가 구 옆구리로 돌아 들어가는 순환 길은 뺐습니다. 공을 구로 되돌리는 것은 추첨이 끝난 뒤 레일 아래쪽으로 회수하는 것으로 보고, 화면에는 보이지 않게 둡니다.</p>
+ <p class="small">공 경로를 바꾸는 것은 물리를 바꾸는 일이라, 앱에 넣을 때 <code>test/fairness.py</code> 로 번호별 치우침을 다시 확인합니다.</p>
+
+ <h3>깔끔하게 보이도록 정한 것</h3>
+ <div class="grid3">
+  <div class="box"><h4>크롬</h4><p>금속 100%, 거칠기 0.06. 위 소프트박스와 좌우 세로 띠로 만든 스튜디오 반사를 써서, 배관 위에 또렷한 흰 줄이 서게 했습니다.</p></div>
+  <div class="box"><h4>유리</h4><p>구는 아주 얇게(굴절 거의 없음) 하고 반사를 약하게 줄였습니다. 반사가 커서 안의 공을 가리는 일이 없게 했습니다. 튜브 이음 띠는 속이 빈 금속 띠라 공이 지나가는 길이 막혀 보이지 않습니다.</p></div>
+  <div class="box"><h4>공 배치</h4><p>공끼리 겹치지 않게 배치를 계산합니다. 뽑혀 나간 공은 구 안에서 빠집니다. 같은 번호가 두 군데 보이지 않습니다.</p></div>
+ </div>
+
+ <h3>C4 성능 계획</h3>
+ <ul class="tight">
+  <li>기획서 그림은 고품질 유리(빛 투과 계산)로 그렸습니다. C4에서는 무거울 수 있어, 기본은 지금 앱과 같은 <b>투명도 + 반사 맵 유리</b>로 그리고 고품질 유리는 관리자 옵션으로 둡니다. FPS가 40 아래로 떨어지면 자동으로 끕니다.</li>
+  <li>반사 환경은 시작할 때 한 번만 만들고, 매 프레임 다시 계산하지 않습니다.</li>
+  <li>실제 FPS는 C4 실기에서 재야 합니다. 지금까지 C4에서 3D를 한 번도 돌려 보지 않았습니다.</li>
+ </ul>
+ <p class="small"><a href="모델/에어볼기계.html"><b>▶ 3D 모델 직접 돌려 보기</b></a> — 마우스로 돌려 보고 다크 모드·공기를 켜고 끌 수 있습니다 (파일: <code>docs/기획서/모델/에어볼기계.html</code>, 더블클릭해 열어도 됨). 같은 기계가 추첨기 체험판에도 들어가 있습니다.</p>
 </div></section>
 
 <section class="band alt" id="cabinet"><div class="in">
@@ -151,7 +289,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <li><b>추첨 버튼 1개 <span class="tag">v1.2 변경</span></b> — 램프 내장 아케이드 버튼. 게임 수는 넣은 금액으로 정해지고, 버튼은 추첨 시작·빠르게 보기만 합니다.</li>
    <li><b>지폐 투입구 <span class="tag g">INPUT</span></b> — 펄스 출력 지폐기. 투입은 <b>상시 열어 두고</b> 들어온 돈은 크레딧으로 쌓습니다.</li>
    <li><b>카드 단말 자리 <span class="tag g">INPUT 확장</span></b> — 지폐기 모델은 미정이고 카드 단말기가 들어갈 수도 있습니다. 앱은 결제 장비와 상관없이 "투입 금액" 이벤트 하나로 받도록 되어 있어 장비만 연결하면 됩니다.</li>
-   <li><b>영수증 출구 <span class="tag r">OUTPUT</span></b> — 80mm 감열 프린터(오토커터). 추첨이 끝난 뒤 마지막 단계에서만 동작합니다.</li>
+   <li><b>번호 용지 출구 <span class="tag r">OUTPUT</span></b> — 80mm 감열 프린터(오토커터). 추첨이 끝난 뒤 마지막 단계에서만 동작합니다.</li>
    <li><b>스피커 · 통풍구</b> — 녹음한 기계 소리·안내 음성 출력, 보드 냉각.</li>
    <li><b>관리자 문 (잠금)</b> — 안쪽에 <b>보조 PCB와 설정 버튼 4개</b>, USB 키보드·마우스 보관. 설정 버튼만으로도 관리자 화면을 조작할 수 있게 합니다.</li>
    <li><b>LED 라인</b> — 측면 조명.</li>
@@ -161,7 +299,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
 
 <section class="band" id="system"><div class="in">
  <h2>입력·출력을 분리한 구조</h2>
- <p class="lead">결제(입력)와 프린터(출력)를 앱 본체와 떼어 두었습니다. 지폐기·카드 단말·프린터 모델이 바뀌어도 화면·추첨 코드는 그대로 두고 연결부만 바꾸면 됩니다. 추첨은 전부 화면 안에서 하므로 공 인식 센서·모터는 없고, 출력은 <b>화면과 영수증 프린터</b> 두 가지입니다. 지폐·카드·버튼 신호는 <b>보조 PCB</b>가 모아 C4로 보냅니다. C4는 화면을 보여 주는 장비입니다.</p>
+ <p class="lead">결제(입력)와 프린터(출력)를 앱 본체와 떼어 두었습니다. 지폐기·카드 단말·프린터 모델이 바뀌어도 화면·추첨 코드는 그대로 두고 연결부만 바꾸면 됩니다. 추첨은 전부 화면 안에서 하므로 공 인식 센서·모터는 없고, 출력은 <b>화면과 번호 용지 프린터</b> 두 가지입니다. 지폐·카드·버튼 신호는 <b>보조 PCB</b>가 모아 C4로 보냅니다. C4는 화면을 보여 주는 장비입니다.</p>
  <div class="sys">
   <div class="col inp"><h4>INPUT · 결제 / 버튼</h4>
    <div class="node"><b>지폐기</b><small>펄스 1개 = 1,000원 · 상시 투입</small></div>
@@ -177,9 +315,9 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <div class="node"><b>관리자 입력</b><small>USB 키보드·마우스 (터치 모니터도 지원)</small></div>
   </div>
   <div class="arrow" aria-hidden="true">→</div>
-  <div class="col out"><h4>OUTPUT · 화면 / 영수증</h4>
+  <div class="col out"><h4>OUTPUT · 화면 / 번호 용지</h4>
    <div class="node"><b>모니터 (FHD)</b><small>HDMI · 세로 1080×1920 · 소리는 모니터 스피커</small></div>
-   <div class="node hl"><b>영수증 프린터 (맨 마지막 단계)</b><small>USB 또는 RS-232 시리얼 · ESC/POS 비트맵 출력 · 용지 상태 확인</small></div>
+   <div class="node hl"><b>번호 용지 프린터 (맨 마지막 단계)</b><small>USB 또는 RS-232 시리얼 · ESC/POS 비트맵 출력 · 용지 상태 확인</small></div>
   </div>
  </div>
  <h3>보조 PCB 통신 규칙 (안 · 115200bps, 한 줄씩)</h3>
@@ -197,14 +335,14 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
 
 <section class="band" id="comm"><div class="in">
  <h2>장비 간 통신</h2>
- <p class="lead">화면형 기계에 들어가는 장비와 연결 방식입니다. 공 인식 센서·모터가 없어서 추첨은 전부 화면 안에서 끝나고, 바깥으로 나가는 것은 화면과 영수증(그리고 조명)뿐입니다.</p>
+ <p class="lead">화면형 기계에 들어가는 장비와 연결 방식입니다. 공 인식 센서·모터가 없어서 추첨은 전부 화면 안에서 끝나고, 바깥으로 나가는 것은 화면과 번호 용지(그리고 조명)뿐입니다.</p>
  <div class="scroll"><table class="stack">
   <thead><tr><th>구간</th><th>방식</th><th>형식 · 설정</th><th>상태</th></tr></thead>
   <tbody>
    <tr><td><b>지폐기 → 보조 PCB</b></td><td>펄스 (투입 상시 허용)</td><td>펄스 1개 = 1,000원(설정), 20ms 미만은 노이즈로 무시, 300ms 간격이면 한 장으로 확정. 투입 차단(INHIBIT)은 선택 기능</td><td><span class="tag g">시제품 구현</span></td></tr>
    <tr><td><b>버튼 → 보조 PCB</b></td><td>접점 입력</td><td>추첨 버튼 1개 + 안쪽 설정 버튼 4개</td><td><span class="tag g">앱 구현</span> (PCB 측 대기)</td></tr>
    <tr><td><b>보조 PCB ↔ C4</b></td><td>USB 시리얼 115200bps 8N1</td><td>줄 단위 텍스트 (위 “보조 PCB 통신 규칙” 표)</td><td><span class="tag g">시제품 구현</span></td></tr>
-   <tr><td><b>C4 → 프린터 (USB)</b></td><td>USB 직결</td><td>ESC/POS 래스터 <code>GS v 0</code> — 영수증 전체를 576도트(80mm, 203dpi) 흑백 이미지로 출력, 상태 확인 <code>DLE EOT 4</code></td><td><span class="tag g">구현</span></td></tr>
+   <tr><td><b>C4 → 프린터 (USB)</b></td><td>USB 직결</td><td>ESC/POS 래스터 <code>GS v 0</code> — 번호 용지 전체를 576도트(80mm, 203dpi) 흑백 이미지로 출력, 상태 확인 <code>DLE EOT 4</code></td><td><span class="tag g">구현</span></td></tr>
    <tr><td><b>C4 → 프린터 (시리얼)</b></td><td>RS-232 (USB-시리얼 변환기 또는 보드 UART)</td><td>같은 점 단위 데이터를 시리얼로 전송. 관리자에서 연결 방식·통신 속도 선택</td><td><span class="tag">예정</span></td></tr>
    <tr><td><b>(확장) 카드 단말 → C4</b></td><td>단말 SDK / 시리얼</td><td>결제 완료 시 지폐와 같은 “투입 금액” 이벤트로 전달</td><td><span class="tag">예정</span></td></tr>
    <tr><td><b>C4 → 화면</b></td><td>HDMI</td><td>FHD 1920×1080 (세로 1080×1920), 소리는 모니터 스피커</td><td><span class="tag g">구현</span></td></tr>
@@ -212,12 +350,13 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
 </div></section>
 
 <section class="band alt" id="flow"><div class="in">
+ <p class="callout small" style="margin-bottom:18px"><b>안내</b> · 이 장의 캡처는 v1.2 앱 화면(남색 테마)입니다. 흐름·문구는 같고, 새 테마와 3D 에어볼 기계를 앱에 넣은 뒤 다크 모드 켬/끔 두 벌로 다시 찍어 바꿉니다.</p>
  <h2>손님 화면 흐름</h2>
  <div class="flow">
   <span class="st">대기<small>지폐를 넣어주세요 · 일정 시간 지나면 플레이 방법 영상</small></span><span class="fa">→</span>
   <span class="st y">추첨 버튼<small>넣은 금액만큼 게임 (최대 5)</small></span><span class="fa">→</span>
   <span class="st">3D 추첨<small>게임당 10~60초</small></span><span class="fa">→</span>
-  <span class="st">영수증 출력<small>받아가세요</small></span><span class="fa">→</span>
+  <span class="st">번호 용지 출력<small>받아가세요</small></span><span class="fa">→</span>
   <span class="st">잔액 있으면 다시 추첨 버튼, 없으면 대기</span>
  </div>
  <div class="flow">
@@ -342,7 +481,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <figure><img src="img/a5_stats.jpg" alt="번호 통계" loading="lazy"><figcaption><b>번호 통계·가산점</b></figcaption></figure>
   <figure><img src="img/a6_backtest.jpg" alt="백테스트" loading="lazy"><figcaption><b>백테스트 결과</b></figcaption></figure>
   <figure><img src="img/a7_sound.jpg" alt="사운드" loading="lazy"><figcaption><b>사운드</b> · 슬롯별 파일 교체·볼륨·미리듣기</figcaption></figure>
-  <figure><img src="img/a8_receipt.jpg" alt="영수증 설정" loading="lazy"><figcaption><b>영수증</b> · 문구, 미리보기, 테스트 출력</figcaption></figure>
+  <figure><img src="img/a8_receipt.jpg" alt="번호 용지 설정" loading="lazy"><figcaption><b>번호 용지</b> · 문구, 미리보기, 테스트 출력</figcaption></figure>
   <figure><img src="img/a9_hw.jpg" alt="하드웨어 점검" loading="lazy"><figcaption><b>하드웨어 점검</b> · 추첨·설정 버튼 4개 입력, 램프, 결제, 프린터</figcaption></figure>
   <figure><img src="img/a10_sales.jpg" alt="매출 정산" loading="lazy"><figcaption><b>매출·정산</b> · 일별 매출, 정산, CSV</figcaption></figure>
   <figure><img src="img/a3_draws.jpg" alt="추첨 기록" loading="lazy"><figcaption><b>추첨 기록</b> · 일련번호별 번호, 재출력</figcaption></figure>
@@ -350,8 +489,8 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  </div>
  <div class="navbtn"><button data-g="g2" data-d="-1" aria-label="이전">‹</button><button data-g="g2" data-d="1" aria-label="다음">›</button></div>
  <div class="grid3" style="margin-top:14px">
-  <div class="box"><h4>운영</h4><ul class="tight"><li>서비스 1게임 지급, 크레딧 0으로</li><li>미출력 영수증 재출력, 오류 해제</li><li>정산(금고 회수 시점 기록), CSV 내보내기</li></ul></div>
-  <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개(▲ ▼ 확인 취소)로 메뉴 이동·값 변경</li><li>가격·최대 게임 수·결제 상시 허용(기본)/차단</li><li>대기 화면 → 플레이 방법 전환 시간·영상 파일</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li>문구, 화면 회전, 3D 해상도(기본 75%)·목표 FPS 60, 저사양 모드</li></ul></div>
+  <div class="box"><h4>운영</h4><ul class="tight"><li>서비스 1게임 지급, 크레딧 0으로</li><li>미출력 번호 용지 재출력, 오류 해제</li><li>정산(금고 회수 시점 기록), CSV 내보내기</li></ul></div>
+  <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개(▲ ▼ 확인 취소)로 메뉴 이동·값 변경</li><li>가격·최대 게임 수·결제 상시 허용(기본)/차단</li><li>대기 화면 → 플레이 방법 전환 시간·영상 파일</li><li>추첨 시간, 보너스 공, 공기 세기, 가산점</li><li><b>다크 모드 켬/끔</b> (v2.0), 문구, 화면 회전, 3D 해상도(기본 75%)·목표 FPS 60, 저사양 모드</li></ul></div>
   <div class="box"><h4>시스템</h4><ul class="tight"><li>PIN 변경, 설정 백업/가져오기</li><li>로그(결제·추첨·출력·하드웨어)</li><li>정전 중단 건 자동 크레딧 복구</li></ul></div>
  </div>
 </div></section>
@@ -361,7 +500,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
  <p class="lead">같은 기계·같은 3D 추첨 화면으로 로또 번호 외의 파생 게임을 고를 수 있게 합니다. 모드 전환은 관리자 화면에서 설정 하나로 합니다.</p>
  <div class="grid3">
   <div class="box"><h4>로또 번호 <span class="tag g">구현</span></h4><p>1~45 중 6개, 한 번에 1~5게임. 지금 기본 모드입니다.</p></div>
-  <div class="box"><h4>경품 추첨기</h4><p>매장 이벤트용 무작위 번호 뽑기. 번호 범위와 뽑을 개수를 정하고, 결과를 추첨권 영수증으로 출력합니다.</p></div>
+  <div class="box"><h4>경품 추첨기</h4><p>매장 이벤트용 무작위 번호 뽑기. 번호 범위와 뽑을 개수를 정하고, 결과를 추첨권 용지으로 출력합니다.</p></div>
   <div class="box"><h4>숫자 뽑기</h4><p>1~N 중 원하는 개수를 무작위로. 범위에 맞춰 화면 속 공 개수와 색이 바뀝니다.</p></div>
  </div>
  <h3>관리자 설정 항목 (안)</h3>
@@ -373,20 +512,20 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><b>뽑을 개수</b></td><td>1회에 몇 개 (예: 6개, 1개)</td></tr>
    <tr><td><b>정렬 · 중복</b></td><td>오름차순 정렬 여부, 같은 번호가 다시 나올 수 있는지</td></tr>
    <tr><td><b>1회 가격 · 최대 횟수</b></td><td>모드별 요금</td></tr>
-   <tr><td><b>화면 · 영수증 문구</b></td><td>제목(예: “경품 추첨권”), 안내 문구, 하단 고지</td></tr>
+   <tr><td><b>화면 · 번호 용지 문구</b></td><td>제목(예: “경품 추첨권”), 안내 문구, 하단 고지</td></tr>
   </tbody></table></div>
- <p class="small" style="margin-top:10px">기계는 번호와 영수증만 내고 경품 지급은 매장이 따로 하는 구조를 권장합니다. 경품을 기계 운영과 묶을 때는 관련 규정을 먼저 확인하세요.</p>
+ <p class="small" style="margin-top:10px">기계는 번호와 번호 용지만 내고 경품 지급은 매장이 따로 하는 구조를 권장합니다. 경품을 기계 운영과 묶을 때는 관련 규정을 먼저 확인하세요.</p>
 </div></section>
 
 <section class="band" id="receipt"><div class="in">
  <div class="grid2">
   <div>
-   <h2>영수증</h2>
-   <p>80mm 감열지, 영수증 전체를 그림으로 만들어 보냅니다. 프린터마다 다른 한글 코드 문제를 피하기 위해서입니다 (58mm 프린터는 폭만 바꾸면 됨).</p>
+   <h2>번호 용지</h2>
+   <p>80mm 감열지, 번호 용지 전체를 그림으로 만들어 보냅니다. 프린터마다 다른 한글 코드 문제를 피하기 위해서입니다 (58mm 프린터는 폭만 바꾸면 됨).</p>
    <ul class="tight"><li>브랜드, 제목, 발행일시, 일련번호, 게임 수·금액</li><li>A~E 게임 번호를 큰 원 숫자로 (복권방 용지에 옮기기 쉽게)</li><li>하단 문구: "추천 번호이며 당첨을 보장하지 않습니다. 본 용지는 복권이 아닙니다" (관리자에서 수정)</li><li>상호·사업자번호 (선택)</li></ul>
    <p class="small">출력 전 용지 상태를 확인하고, 용지가 없으면 돈을 받기 전에 서비스를 멈춥니다. 출력이 실패해도 번호는 장부에 남아 관리자가 재출력할 수 있습니다.</p>
   </div>
-  <figure style="margin:0;background:var(--card);border-radius:14px;padding:18px;text-align:center"><img src="img/receipt.jpg" alt="3게임 영수증 예시" style="max-width:300px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.2)"></figure>
+  <figure style="margin:0;background:var(--card);border-radius:14px;padding:18px;text-align:center"><img src="img/receipt.jpg" alt="3게임 번호 용지 예시" style="max-width:300px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.2)"></figure>
  </div>
 </div></section>
 
@@ -401,7 +540,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><code>ball_out.mp3</code> · <code>ball_tube.mp3</code> · <code>ball_roll.mp3</code> · <code>ball_land.mp3</code></td><td>공이 뽑힘 → 튜브 통과 → 레일 굴러감 → 자리 도착</td><td>한 번</td></tr>
    <tr><td><code>bgm_attract.mp3</code> · <code>bgm_draw.mp3</code></td><td>대기 / 추첨 중 배경음악</td><td>반복</td></tr>
    <tr><td><code>coin</code> · <code>button</code> · <code>deny</code> · <code>start</code> · <code>game_done</code> · <code>all_done</code> · <code>print</code> · <code>error</code></td><td>지폐 인식, 버튼, 추첨 시작, 완료, 출력, 오류</td><td>한 번</td></tr>
-   <tr><td><code>voice_insert</code> · <code>voice_credit</code> · <code>voice_start</code> · <code>voice_take</code> · <code>voice_paper</code></td><td>안내 음성 (지폐 투입, 추첨 버튼 안내, 추첨 시작, 영수증 수령, 용지 부족)</td><td>음성</td></tr>
+   <tr><td><code>voice_insert</code> · <code>voice_credit</code> · <code>voice_start</code> · <code>voice_take</code> · <code>voice_paper</code></td><td>안내 음성 (지폐 투입, 추첨 버튼 안내, 추첨 시작, 번호 용지 수령, 용지 부족)</td><td>음성</td></tr>
   </tbody></table></div>
  <p class="small" style="margin-top:10px">반복 소리는 5~20초 길이로 앞뒤가 이어지게 자르고, 음량은 대략 비슷하게 맞추면 좋습니다. 슬롯별 볼륨은 관리자에서 조절합니다.</p>
 </div></section>
@@ -446,7 +585,7 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
    <tr><td><b>3D 렌더링</b></td><td>three.js r162</td><td>WebGL1도 지원하는 판으로 고정 (오래된 WebView 대비)</td></tr>
    <tr><td><b>추첨 물리</b></td><td>자체 구현</td><td>공 충돌·공기 흐름 시뮬레이션. 배출구에 먼저 들어온 공이 번호. 난수는 공기 흔들림에만 사용</td></tr>
    <tr><td><b>하드웨어 연결층</b></td><td>HAL</td><td>결제·버튼 입력과 프린터 출력을 한 곳에서 처리. PC 시뮬레이터와 실제 기계가 같은 인터페이스</td></tr>
-   <tr><td><b>영수증</b></td><td>캔버스 → 1비트 이미지</td><td>80mm 576도트 / 58mm 384도트, ESC/POS 래스터</td></tr>
+   <tr><td><b>번호 용지</b></td><td>캔버스 → 1비트 이미지</td><td>80mm 576도트 / 58mm 384도트, ESC/POS 래스터</td></tr>
    <tr><td><b>저장</b></td><td>localStorage · IndexedDB</td><td>설정·크레딧·장부 / 사운드 파일. 기기 안에만 저장</td></tr>
    <tr><td><b>안드로이드 앱</b></td><td>Kotlin + WebView</td><td>Android 7(API 24) 이상, 빌드 SDK 34, JDK 17. 홈 앱 등록·부팅 자동 실행, USB 장치 연결</td></tr>
    <tr><td><b>USB 통신</b></td><td>usb-serial-for-android 3.8 · Android USB Host</td><td>보조 PCB(115200bps), USB 프린터. 같은 라이브러리로 USB-RS232 변환기(FTDI·CH340·PL2303·CP210x)도 지원</td></tr>
@@ -537,22 +676,24 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
   <div>
    <h3 style="margin-top:0">다음 순서</h3>
    <ol class="tight">
+    <li><b>(v2.0 · 완료)</b> 3D 에어볼 기계 모델을 앱 추첨기(<code>src/drum.js</code>)에 넣기 — 공 경로를 '위로 → 유리 튜브로 아래로 → 레일에 순서대로' 로 바꾸고 <code>test/fairness.py</code> 로 공정성 다시 확인</li>
+    <li><b>(v2.0 · 완료)</b> 관리자 &gt; 화면 설정에 <b>다크 모드 켬/끔</b> 추가, 손님 화면·3D 배경·번호 용지 미리보기를 두 테마로 정리</li>
     <li>C4(원본·호환 보드)에 APK 설치 → 3D 표시·FPS 확인, 60 FPS 근접이 되도록 내부 해상도 조정</li>
     <li>(완료) 추첨 버튼 1개 흐름, 결제 상시 허용, 설정 버튼 4개로 관리자 조작, 대기 → 플레이 방법 화면 — 체험판에 반영</li>
     <li>프린터 모델 확정 → USB 또는 시리얼(RS-232) 연결 맞추기 → 실제 출력 확인</li>
     <li>결제·버튼 신호 형식 받기(보조 PCB 측) → 화면 프로그램 맞추기 → 하드웨어 점검 화면에서 확인</li>
     <li>그래픽 소스 받아 FHD 기준으로 적용, 플레이 방법 영상(MP4) 제작해 넣기 (지금은 내장 안내 화면)</li>
     <li>미니게임 모드(경품 추첨기·숫자 뽑기) 추가, 관리자에서 선택</li>
-    <li>캐비닛 조립, 영수증 문구·상호 입력, PIN 변경, 설치 전 법·표현 확인</li>
+    <li>캐비닛 조립, 번호 용지 문구·상호 입력, PIN 변경, 설치 전 법·표현 확인</li>
    </ol>
    <h3>확인할 것</h3>
    <ul class="tight">
     <li><b>보드</b> — 모델명(원본/호환), 안드로이드·WebView 버전, APK 설치 가능 여부</li>
     <li><b>프린터</b> — 모델명, 용지 폭, 연결(USB/RS-232)과 통신 속도, 명령어 체계(ESC/POS 호환), 용지 상태 신호</li>
     <li><b>지폐기</b> — 모델명, 출력 방식(펄스/시리얼), 받는 권종</li>
-    <li><b>화면</b> — 모니터 크기, 가로/세로 설치, 플레이 방법 영상 내용·길이</li>
+    <li><b>화면</b> — 모니터 크기, 가로/세로 설치, 플레이 방법 영상 내용·길이, <b>기본 테마(다크 모드 켬/끔)</b></li>
     <li><b>그래픽 소스</b> — 파일 형식, 해상도, 상업 사용 가능 여부</li>
-    <li><b>미니게임</b> — 번호 범위·개수 예시, 영수증 문구, 모드별 가격</li>
+    <li><b>미니게임</b> — 번호 범위·개수 예시, 번호 용지 문구, 모드별 가격</li>
    </ul>
   </div>
   <div>
@@ -566,13 +707,15 @@ footer{background:var(--navy);color:#b9c8ff;font-size:14px}
      <tr><td><code>android/</code></td><td>C4용 안드로이드 앱 프로젝트</td></tr>
      <tr><td><code>firmware/nexone_io/</code></td><td>시제품 IO 보드 펌웨어 (보조 PCB 참고용)</td></tr>
      <tr><td><code>src/</code> · <code>data/</code></td><td>소스 코드, 역대 당첨번호 JSON</td></tr>
-     <tr><td><code>기획서/</code></td><td>이 기획서와 이미지</td></tr>
+     <tr><td><code>docs/기획서/</code></td><td>이 기획서와 이미지 (이전 판 <code>index_v1.2.html</code>)</td></tr>
+     <tr><td><code>docs/기획서/모델/</code></td><td>3D 에어볼 기계 모델 (돌려 보기 페이지 · 기획서 이미지 캡처)</td></tr>
     </tbody></table></div>
   </div>
  </div>
 </div></section>
 
-<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v1.2 (2026-12-02) · 화면 캡처와 수치는 2026-12-02 테스트 결과입니다 (추첨 버튼 1개·결제 상시 허용 반영). 본 기계는 번호 추천 영수증을 판매하며 복권을 판매하지 않습니다.</div></footer>
+<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v2.0 (2026-12-11) · 디자인 컨셉(3D 에어볼 기계, 다크 모드 켬/끔) 반영. 화면 캡처와 수치는 2026-12-02 테스트 결과이고, 기계 그림은 새 3D 모델을 렌더링한 것입니다. 본 기계는 번호 추천 번호 용지를 판매하며 복권을 판매하지 않습니다. 이전 판: <a href="index_v1.2.html">v1.2</a></div></footer>
+<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function u(){var d=r.dataset.theme!=="light";b.setAttribute("aria-pressed",d);b.querySelector("span").textContent=d?"다크 모드 켬":"다크 모드 끔"}b.onclick=function(){r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("nx-theme",r.dataset.theme)}catch(e){}u()};u()})()</script>
 
 <script>
 {
