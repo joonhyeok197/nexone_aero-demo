@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>넥스원 에어로 기획서 v2.1</title>
+<title>넥스원 에어로 기획서 v2.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -147,7 +147,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
 <header class="hero">
  <div class="in">
   <div>
-   <span class="tag new">제품 기획서 v2.1 · 2026.12.12 · 공 길 재설계 · 기계 디자인 6종 · 3D 바탕·커스텀 효과</span>
+   <span class="tag new">제품 기획서 v2.2 · 2026.12.16 · 추첨 연출 · 번호 음성 · 영상 버전 · 우주 바탕 · 앱 v1.1 (C5 시험 준비)</span>
    <h1 style="margin-top:14px">넥스원 에어로<br>3D 로또번호 추첨 자판기</h1>
    <p class="sub">유리 구와 크롬 배관으로 된 <em>3D 에어볼 기계</em> 안에서 45개 공이 실제 물리로 섞이고, 배출구에 먼저 올라온 공이 그대로 번호가 됩니다. 뽑힌 공은 유리관을 타고 <em>경사관 문 앞에 나온 순서대로</em> 줄 서고, 게임이 끝나면 문이 열려 구로 돌아갑니다. 화면은 <em>다크 모드 켬/끔</em>, <em>기계 디자인 6종</em>, <em>3D 바탕(단색·커스텀 효과·반짝이 테마)</em>을 관리자에서 고릅니다. 손님은 번호가 마킹된 번호 용지를 받아 복권방에서 로또를 삽니다.</p>
    <div class="kpis">
@@ -165,7 +165,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
 </header>
 
 <nav class="toc" aria-label="목차">
- <a href="app/"><b>▶ 추첨기 직접 체험</b></a><a href="model/airball_machine.html"><b>▶ 3D 기계·디자인 돌려 보기</b></a> <a href="#biz">사업 구조</a><a href="#design">디자인 컨셉</a><a href="#model">3D 기계 모델링</a><a href="#looks">기계 디자인·바탕</a><a href="#cabinet">기계 구성</a><a href="#system">입력·출력 구조</a><a href="#comm">장비 통신</a><a href="#flow">화면 흐름</a><a href="#controls">버튼·조작</a><a href="#draw">추첨 엔진</a><a href="#boost">번호 통계·가산점</a><a href="#admin">관리자</a><a href="#modes">미니게임 모드</a><a href="#receipt">번호 용지</a><a href="#sound">사운드</a><a href="#hw">하드웨어 사양</a><a href="#stack">기술 사양</a><a href="#engine">엔진 비교</a><a href="#risks">주의사항</a><a href="#tests">테스트</a><a href="#next">진행 순서·확인할 것</a>
+ <a href="app/"><b>▶ 추첨기 직접 체험</b></a><a href="model/airball_machine.html"><b>▶ 3D 기계·디자인 돌려 보기</b></a> <a href="#biz">사업 구조</a><a href="#design">디자인 컨셉</a><a href="#model">3D 기계 모델링</a><a href="#looks">기계 디자인·바탕</a><a href="#show">추첨 연출·음성</a><a href="#cabinet">기계 구성</a><a href="#system">입력·출력 구조</a><a href="#comm">장비 통신</a><a href="#flow">화면 흐름</a><a href="#controls">버튼·조작</a><a href="#draw">추첨 엔진</a><a href="#boost">번호 통계·가산점</a><a href="#admin">관리자</a><a href="#modes">미니게임 모드</a><a href="#receipt">번호 용지</a><a href="#sound">사운드</a><a href="#hw">하드웨어 사양</a><a href="#stack">기술 사양</a><a href="#engine">엔진 비교</a><a href="#risks">주의사항</a><a href="#tests">테스트</a><a href="#next">진행 순서·확인할 것</a>
  <button class="themebtn" id="themeBtn" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>다크 모드 켬</span></button>
 </nav>
 
@@ -319,6 +319,23 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
  </div>
  <div class="navbtn"><button data-g="gb" data-d="-1" aria-label="이전">‹</button><button data-g="gb" data-d="1" aria-label="다음">›</button></div>
  <p class="small" style="margin-top:10px">반짝이 테마는 다크 모드와 함께 쓰는 것을 권장합니다 (다크 모드를 끄면 유리가 회색 테로 그려짐). 디자인 기계·반짝이 바탕은 기본보다 부품·그릴 것이 많아, 보드 실측 FPS를 보고 매장 기본값을 정합니다.</p>
+</div></section>
+
+<section class="band alt" id="show"><div class="in">
+ <h2>추첨 연출 · 번호 음성 · 영상 버전 <span class="tag new">v2.2 새로</span></h2>
+ <p class="lead">게임처럼 보이도록 추첨에 <b>연출</b>과 <b>번호 읽기 음성</b>을 붙였습니다. 연출은 화면에만 그리는 효과라 <b>번호는 그대로 물리로만</b> 정해집니다. 관리자 &gt; <b>연출</b> · <b>음성</b> 탭에서 켜고 끄고 세기를 바꿉니다.</p>
+ <div class="shots" id="gfx">
+  <figure><img src="img/f1_fx.jpg" alt="추첨 중 연출: 유리 구를 감싸는 빛 소용돌이, 왼쪽 위에 방금 나온 42번 공이 크게 등장, 결과 칸으로 날아가는 공" loading="lazy"><figcaption><b>추첨 중</b> · 유리 구 소용돌이·번개, 나온 번호가 왼쪽 위에 크게 등장한 뒤 결과 칸으로 날아감</figcaption></figure>
+  <figure><img src="img/f2_done.jpg" alt="6개 완성 축하: 금빛 마법진 위에 축하합니다 행운의 번호 완성 글자" loading="lazy"><figcaption><b>6개 완성</b> · 축하 문구와 마법진, 번호 음성이 6개를 다시 읽음</figcaption></figure>
+  <figure><img src="img/b_space.jpg" alt="3D 바탕 우주 행성과 달, 크롬 매니폴드 기계" loading="lazy"><figcaption><b>3D 바탕 · 우주 (행성과 달)</b> · 크롬 매니폴드</figcaption></figure>
+  <figure><img src="img/b_nebula.jpg" alt="3D 바탕 우주 컬러 성운, 기본 기계" loading="lazy"><figcaption><b>3D 바탕 · 우주 (컬러 성운)</b> · 기본 기계</figcaption></figure>
+ </div>
+ <div class="navbtn"><button data-g="gfx" data-d="-1" aria-label="이전">‹</button><button data-g="gfx" data-d="1" aria-label="다음">›</button></div>
+ <div class="grid3" style="margin-top:14px">
+  <div class="box"><h4>추첨 연출</h4><ul class="tight"><li>시작 섬광, 유리 구 소용돌이·번개, 공이 나올 때 타격감과 화면 흔들림</li><li>나온 번호가 크게 등장 → 결과 칸으로 날아가기, 6개 완성 축하</li><li>빛 번짐·입자 양·흔들림·번개 켜고 끄기 (관리자 &gt; 연출)</li><li>이펙트 그림은 Kenney Particle Pack (CC0)</li></ul></div>
+  <div class="box"><h4>번호 음성</h4><ul class="tight"><li>안내 영상과 같은 여성 목소리로 "칠 번", "사십오 번", 보너스, 축하 (48개 파일)</li><li>공이 칸에 도착할 때(또는 뽑힐 때) 읽기, 6개 완성 뒤 다시 읽기</li><li>음량·빠르기 조절, 효과음 6종은 사운드 탭에서 파일 교체</li></ul></div>
+  <div class="box"><h4>영상 버전 (저사양)</h4><ul class="tight"><li>관리자 &gt; 화면 &gt; 화면 방식 = "영상 버전"</li><li>구 안에서 섞이는 공만 미리 녹화한 투명 영상(19개), 기계·바탕·관·뽑힌 공은 3D</li><li>그리기 부담 약 1/2.6 (PC 한 프레임 6.8 → 2.6ms). 번호는 똑같이 숨은 물리로 정함</li><li>체험판: <a href="app/lite.html">app/lite.html</a></li></ul></div>
+ </div>
 </div></section>
 
 <section class="band alt" id="cabinet"><div class="in">
@@ -530,13 +547,15 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
   <figure><img src="img/a10_sales.jpg" alt="매출 정산" loading="lazy"><figcaption><b>매출·정산</b> · 일별 매출, 정산, CSV</figcaption></figure>
   <figure><img src="img/a3_draws.jpg" alt="추첨 기록" loading="lazy"><figcaption><b>추첨 기록</b> · 일련번호별 번호, 재출력</figcaption></figure>
   <figure><img src="img/a11_screen.jpg" alt="화면 설정 테마" loading="lazy"><figcaption><b>화면 설정 · 테마</b> · 다크 모드, 기계 디자인, 3D 바탕·커스텀 효과</figcaption></figure>
+  <figure><img src="img/a12_drawfx.jpg" alt="관리자 연출 탭" loading="lazy"><figcaption><b>연출</b> <span class="tag new">v2.2</span> · 연출 켬, 빛 번짐, 입자 양, 번호 등장, 번개, 흔들림</figcaption></figure>
+  <figure><img src="img/a13_voice.jpg" alt="관리자 음성 탭" loading="lazy"><figcaption><b>음성</b> <span class="tag new">v2.2</span> · 번호 읽기, 읽는 때, 완성 후 다시 읽기, 음량·빠르기</figcaption></figure>
   <figure><img src="img/a1_pin.jpg" alt="PIN 입력" loading="lazy"><figcaption><b>PIN 입력</b></figcaption></figure>
  </div>
  <div class="navbtn"><button data-g="g2" data-d="-1" aria-label="이전">‹</button><button data-g="g2" data-d="1" aria-label="다음">›</button></div>
  <div class="grid3" style="margin-top:14px">
   <div class="box"><h4>운영</h4><ul class="tight"><li>서비스 1게임 지급, 크레딧 0으로</li><li>미출력 번호 용지 재출력, 오류 해제</li><li>정산(금고 회수 시점 기록), CSV 내보내기</li></ul></div>
   <div class="box"><h4>설정 <span class="tag">v1.2 · 오락실식</span></h4><ul class="tight"><li>오락실 기계처럼 안쪽 설정 버튼 4개(▲ ▼ 확인 취소)로 메뉴 이동·값 변경</li><li>가격·최대 게임 수·결제 상시 허용(기본)/차단</li><li>대기 화면 → 플레이 방법 전환 시간·영상 파일</li><li>추첨 시간, 공 회수 시간, 보너스 공, 공기 세기, 가산점</li><li><b>다크 모드 켬/끔</b> (v2.0), <b>기계 디자인 6종 · 3D 바탕(단색·반짝이 5종)</b> (v2.1), 문구, 화면 회전, 3D 해상도(기본 100%, 자동으로 낮추지 않음), 저사양 모드</li><li><b>커스텀 효과</b> (v2.1) — 바탕색·효과 색·반짝이·빛망울·광채·속도·회로 선·빛살</li></ul></div>
-  <div class="box"><h4>시스템</h4><ul class="tight"><li>PIN 변경, 설정 백업/가져오기</li><li>로그(결제·추첨·출력·하드웨어)</li><li>정전 중단 건 자동 크레딧 복구</li></ul></div>
+  <div class="box"><h4>시스템</h4><ul class="tight"><li>탭 13개 (v2.2 연출·음성 추가), <b>화면 미리보기</b>: 관리자를 손님 화면 옆/아래에 붙여 바꾸는 즉시 확인, 시험 추첨 1게임</li><li>PIN 변경, 설정 백업/가져오기</li><li>로그(결제·추첨·출력·하드웨어)</li><li>정전 중단 건 자동 크레딧 복구</li></ul></div>
  </div>
 </div></section>
 
@@ -568,7 +587,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
    <h2>번호 용지</h2>
    <p><b>v2.1</b>: 운영은 <b>AIRBALL 마킹 용지</b>(배경이 미리 인쇄된 용지)에 <b>뽑힌 번호 칸에만 표시</b>를 찍는 방식입니다 (SEWOO LK-B425, ZPL, 블랙마크로 한 장씩). 복권방 단말기가 읽도록 공식 로또 용지처럼 타이밍 마크를 넣습니다. 아래 그림 전체 인쇄는 시험용으로 남겨 두었습니다.</p>
    <ul class="tight"><li>(전체 인쇄 시험용) 브랜드, 제목, 발행일시, 일련번호, 게임 수·금액</li><li>A~E 게임 번호를 큰 원 숫자로 (복권방 용지에 옮기기 쉽게)</li><li>하단 문구: "추천 번호이며 당첨을 보장하지 않습니다. 본 용지는 복권이 아닙니다" (관리자에서 수정)</li><li>상호·사업자번호 (선택)</li></ul>
-   <p class="small">출력 전 용지 상태를 확인하고, 용지가 없으면 돈을 받기 전에 서비스를 멈춥니다. 출력이 실패해도 번호는 장부에 남아 관리자가 재출력할 수 있습니다.</p>
+   <p class="small">출력 전 용지 상태를 확인하고(v2.2: 프린터에 ZPL <code>~HS</code> 로 용지 없음·덮개 열림을 1초마다 물음, 관리자에서 끌 수 있음), 용지가 없으면 돈을 받기 전에 서비스를 멈춥니다. 출력이 실패해도 번호는 장부에 남아 관리자가 재출력할 수 있습니다.</p>
   </div>
   <figure style="margin:0;background:var(--card);border-radius:14px;padding:18px;text-align:center"><img src="img/receipt.jpg" alt="3게임 번호 용지 예시: 분홍 AIRBALL 마킹 용지의 A·B·C 게임 칸에 뽑힌 번호 6개씩 검은 표시, 위·오른쪽 가장자리에 타이밍 마크" style="max-width:300px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.2)"></figure>
  </div>
@@ -595,7 +614,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
  <div class="scroll"><table class="stack">
   <thead><tr><th>부품</th><th>권장 사양</th><th>비고</th></tr></thead>
   <tbody>
-   <tr><td><b>메인보드</b></td><td>ODROID-C4 <b>또는 같은 칩(S905X3)의 호환 보드</b> — 4코어 2GHz, Mali-G31 MP2, 4GB + <b>eMMC</b> + 방열판. <b>시험: ODROID-C5</b> (S905X5M 4코어 2.5GHz, Mali-G310, 4GB) <span class="tag">v2.1</span></td><td>원본·호환 보드 모두 동작하도록 개발. C5는 2026-12-12 주문(전원 어댑터 별도), 실측 후 최종 보드 결정. eMMC가 정전·장시간 운영에 안전</td></tr>
+   <tr><td><b>메인보드</b></td><td>ODROID-C4 <b>또는 같은 칩(S905X3)의 호환 보드</b> — 4코어 2GHz, Mali-G31 MP2, 4GB + <b>eMMC</b> + 방열판. <b>시험: ODROID-C5</b> (S905X5M 4코어 2.5GHz, Mali-G310, 4GB) + <b>16GB eMMC Module C5</b> <span class="tag new">v2.2</span></td><td>원본·호환 보드 모두 동작하도록 개발. C5 보드 도착(2026-12-16), 보드에 저장장치가 없어 eMMC 주문 → 도착하면 실기 시험(3D·FPS·재부팅 유지·자동 실행·프린터·결제), 실측 후 최종 보드 결정. eMMC가 정전·장시간 운영에 안전</td></tr>
    <tr><td><b>OS</b></td><td>안드로이드 (7 이상, 하드커널 공식 이미지 — C4 Android 9, C5 Android 14 — 또는 호환 보드 제공 이미지)</td><td>WebView가 오래됐으면 최신 Android System WebView로 업데이트</td></tr>
    <tr><td><b>모니터</b></td><td><b>FHD(1920×1080)</b> IPS, HDMI, 세로 거치, 비터치</td><td>해상도는 FHD로 통일 (4K 사용 안 함). 크기는 기계에 맞춰 선택. 상시 운영이면 상업용 디스플레이 권장</td></tr>
    <tr><td><b>지폐기</b></td><td>펄스 출력. 투입은 상시 허용으로 운영 (inhibit 입력은 있으면 선택 사용)</td><td>1천원권만 받도록 설정 권장 (잔돈 반환 없음)</td></tr>
@@ -637,7 +656,9 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
    <tr><td><b>화면 교체</b></td><td>외부 폴더 우선</td><td>기기 폴더에 화면·사운드 파일을 넣으면 APK 재설치 없이 교체</td></tr>
    <tr><td><b>보조 PCB</b></td><td>PCB 담당 측 제작 · 시제품은 Arduino (ATmega32U4)</td><td>지폐·카드·버튼 신호 → 보드</td></tr>
    <tr><td><b>화면 성능 목표</b></td><td>60 FPS 근접 <span class="tag">v1.2 변경</span></td><td>해상도 배율(기본 100%)·저사양 모드는 관리자에서 직접 조절. FPS가 낮아도 자동으로 화질을 낮추지 않음 (v2.1 삭제)</td></tr>
-   <tr><td><b>빌드 · 테스트</b></td><td>GitHub Actions · Playwright</td><td>APK 자동 빌드, 안드로이드 에뮬레이터 흐름 테스트, 헤드리스 크롬 33항목 자동 테스트</td></tr>
+   <tr><td><b>화면 방식</b> <span class="tag new">v2.2</span></td><td>일반 3D / 영상 버전(저사양)</td><td>영상 버전 = 구 안 공만 녹화 영상(투명, 19개), 나머지 3D. 번호는 둘 다 물리로 결정</td></tr>
+   <tr><td><b>정전 대비 저장</b> <span class="tag new">v2.2</span></td><td>WebView 저장소 + 앱 내부 백업 파일(fsync)</td><td>저장마다 순번을 붙여 켤 때 더 최신 쪽을 씀 — 전원을 갑자기 뽑아도 크레딧·매출 유지 (앱 v1.1)</td></tr>
+   <tr><td><b>빌드 · 테스트</b></td><td>GitHub Actions · Playwright</td><td>APK 자동 빌드(고정 서명 키로 업데이트 설치 가능, 앱 v1.1), 안드로이드 에뮬레이터 흐름 테스트, 헤드리스 크롬 33항목 자동 테스트</td></tr>
   </tbody></table></div>
 </div></section>
 
@@ -700,8 +721,11 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
     <tr><td>자바스크립트 오류 없음</td><td class="ok">통과</td></tr>
     <tr><td>(v2.1) 공 길 재설계 뒤 공정성 4,500회 χ² 41.2 · 회수 공 다음 게임 첫 공 13.1% (기대 13.3%)</td><td class="ok">통과</td></tr>
     <tr><td>(v2.1) 기계 디자인 6종 모두 6개 뽑아 문 앞 줄 서기 → 회수, 관리자에서 바꾼 뒤 실제 게임</td><td class="ok">통과</td></tr>
+    <tr><td>(v2.2) 연출·음성 넣은 뒤 공정성 다시: 4,500회 χ² 54.1 (자유도 44, 기준 60.5 아래) · 회수 공 첫 공 12.3% (기대 13.3%)</td><td class="ok">통과</td></tr>
+    <tr><td>(v2.2) 앱에 들어가는 화면 그대로 일반 3D · 영상 버전 각각 2게임 (영상 재생 확인)</td><td class="ok">통과</td></tr>
+    <tr><td>(v2.2) 정전 흉내: 저장소에 옛 값이 남아도 켤 때 최신 백업으로 복원, 프린터 용지 없음이면 추첨 막힘 (9항목)</td><td class="ok">통과</td></tr>
    </tbody></table>
-   <p class="small" style="margin-top:8px">총 33개 항목 33개 통과 (2026-12-12) (위 표는 묶어서 표시)</p></div>
+   <p class="small" style="margin-top:8px">자동 테스트 33개 항목 33개 통과 (2026-12-16, 앱 v1.1) (위 표는 묶어서 표시)</p></div>
   <div>
    <h3 style="margin-top:0">아직 확인 못 한 것</h3>
    <ul class="tight">
@@ -728,7 +752,9 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
     <li><b>(v2.0 · 완료)</b> 관리자 &gt; 화면 설정에 <b>다크 모드 켬/끔</b> 추가, 손님 화면·3D 배경·번호 용지 미리보기를 두 테마로 정리</li>
     <li><b>(v2.1 · 완료)</b> 공 길 재설계(분배 헤드 → U턴 → 경사관 문 앞 대기 → 문 열리면 구로), 기계 디자인 6종·3D 바탕(단색·반짝이 5종) 관리자 선택</li>
     <li><b>(v2.1 · 완료)</b> 프린터 SEWOO LK-B425 + AIRBALL 마킹 용지 출력 (ZPL, 위치 보정, 타이밍 마크)</li>
-    <li><b>ODROID-C5</b>(시험 보드)에 APK 설치 → 3D 표시·FPS 확인 (디자인·바탕별), 60 FPS 근접이 되도록 내부 해상도 조정 → 최종 보드 결정</li>
+    <li><b>(v2.2 · 완료)</b> 추첨 연출·번호 음성·연출 효과음, 3D 바탕 우주 2종, 영상 버전(저사양), 관리자 화면 미리보기 — 체험판에 반영</li>
+    <li><b>(v2.2 · 완료)</b> 앱 v1.1: 정전 대비 저장, 프린터 용지 없음 감지(ZPL), 고정 서명 키 APK, 시험용 IO 보드 버튼 6개</li>
+    <li><b>ODROID-C5</b>(시험 보드, eMMC 도착 대기)에 앱 v1.1 설치 → 3D 표시·FPS 확인 (일반·영상 버전, 디자인·바탕별), 재부팅 후 정보 유지·자동 실행, 프린터·결제 → 최종 보드 결정</li>
     <li>(완료) 추첨 버튼 1개 흐름, 결제 상시 허용, 설정 버튼 4개로 관리자 조작, 대기 → 플레이 방법 화면 — 체험판에 반영</li>
     <li>보드(안드로이드)에서 프린터 출력 확인, 복권방 단말기 판독 시험</li>
     <li>결제·버튼 신호 형식 받기(보조 PCB 측) → 화면 프로그램 맞추기 → 하드웨어 점검 화면에서 확인</li>
@@ -757,7 +783,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
      <tr><td><code>code/android/</code></td><td>보드(C4·C5)용 안드로이드 앱 프로젝트</td></tr>
      <tr><td><code>code/firmware/nexone_io/</code></td><td>시제품 IO 보드 펌웨어 (보조 PCB 참고용)</td></tr>
      <tr><td><code>code/src/</code> · <code>code/data/</code></td><td>소스 코드, 역대 당첨번호 JSON</td></tr>
-     <tr><td><code>docs/plan/</code></td><td>이 기획서와 이미지 (이전 판 <code>index_v2.0.html</code>, <code>index_v1.2.html</code>)</td></tr>
+     <tr><td><code>docs/plan/</code></td><td>이 기획서와 이미지 (이전 판 <code>index_v2.1.html</code>, <code>index_v2.0.html</code>, <code>index_v1.2.html</code>)</td></tr>
      <tr><td><code>docs/plan/model/</code></td><td>3D 에어볼 기계 (앱 추첨기 그대로 · 디자인·바탕 바꿔 보기 · 기획서 이미지 캡처 <code>capture.py</code>)</td></tr>
      <tr><td><code>docs/printer/</code></td><td>프린터 위키 (LK-B425, ZPL, 마킹 용지 실측·위치 보정)</td></tr>
     </tbody></table></div>
@@ -765,7 +791,7 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
  </div>
 </div></section>
 
-<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v2.1 (2026-12-12) · 공 길 재설계, 기계 디자인 6종·3D 바탕 선택, 프린터(LK-B425·마킹 용지), 시험 보드 C5 반영. 화면 흐름·관리자 캡처는 v1.2 앱 화면이고, 기계 그림은 앱 추첨기를 그대로 렌더링한 것입니다. 본 기계는 번호 추천 번호 용지를 판매하며 복권을 판매하지 않습니다. 이전 판: <a href="index_v2.0.html">v2.0</a> · <a href="index_v1.2.html">v1.2</a></div></footer>
+<footer class="band"><div class="in">넥스원 에어로 3D 로또번호 추첨 자판기 기획서 v2.2 (2026-12-16) · 추첨 연출·번호 음성·영상 버전·우주 바탕, 앱 v1.1(정전 대비 저장·용지 감지), 시험 보드 C5 + eMMC. v2.1 (2026-12-12): 공 길 재설계, 기계 디자인 6종·3D 바탕 선택, 프린터(LK-B425·마킹 용지). 화면 흐름·관리자 캡처는 v1.2 앱 화면이고, 기계 그림은 앱 추첨기를 그대로 렌더링한 것입니다. 본 기계는 번호 추천 번호 용지를 판매하며 복권을 판매하지 않습니다. 이전 판: <a href="index_v2.1.html">v2.1</a> · <a href="index_v2.0.html">v2.0</a> · <a href="index_v1.2.html">v1.2</a></div></footer>
 <script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function u(){var d=r.dataset.theme!=="light";b.setAttribute("aria-pressed",d);b.querySelector("span").textContent=d?"다크 모드 켬":"다크 모드 끔"}b.onclick=function(){r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("nx-theme",r.dataset.theme)}catch(e){}u()};u()})()</script>
 
 <script>
